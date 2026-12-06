@@ -166,7 +166,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(111, 174, 127, 0); } }
 
 /* ---------- Confianza ---------- */
-.trust { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.trust { max-width: var(--max); margin: clamp(56px, 8vw, 110px) auto 0; padding: 0 var(--pad); }
 .trust__in { display: grid; grid-template-columns: 3fr 1fr 1fr; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
 .trust__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
 .trust__list li, .trust__fact { padding: 26px 22px; border-right: 1px solid var(--line); min-width: 0; }
