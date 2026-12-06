@@ -3,13 +3,18 @@
 (function () {
   "use strict";
   window.I18N.es = {
+    appAlt4: "App Lenoir Beauty: canjear recompensas exclusivas",
+    appAlt3: "App Lenoir Beauty: puntos por visitas y retos",
+    appAlt2: "App Lenoir Beauty: mostrar el código QR para sumar puntos",
+    appAlt1: "App Lenoir Beauty: tarjeta de socia CLUB con puntos y recompensas",
+    appSrc: "Capturas originales de la App Store",
     skip: "Saltar al contenido",
-    shopEyebrow: "Tienda", shopTitle: "Regala, ahorra, <em>acumula.</em>", shopNote: "Compra tarjetas regalo y bonos online, de forma segura con nuestro socio de reservas Salonkee.",
-    gcCard: "Tarjeta regalo", gcEyebrow: "Tarjeta regalo", gcTitle: "Un momento solo para ella.", gcText: "Elige importe y diseño (cumpleaños, Navidad, Love o invierno) con un mensaje personal. Válida para cualquier tratamiento del estudio.",
-    gcBtn: "Comprar tarjeta regalo", gcFine: "Se envía al momento por email · confirmas el importe en el siguiente paso", gcCustom: "Importe libre",
-    aboEyebrow: "Bonos · pagas una vez, reservas cuando quieras",
+    shopEyebrow: "Tienda", shopTitle: "Regala, ahorra, <em>acumula.</em>", shopNote: "Compra tarjetas regalo y bonos online, a través de Salonkee, el sistema de reservas del estudio.",
+    gcCard: "Tarjeta regalo", gcEyebrow: "Tarjeta regalo", gcTitle: "Un momento solo para ella.", gcText: "Para ti o para alguien especial: elige importe y diseño (cumpleaños, Navidad, Love o invierno) con un mensaje personal.",
+    gcBtn: "Comprar tarjeta regalo", gcFine: "La compra y el pago se hacen directamente en Salonkee, el sistema de reservas del estudio.", gcCustom: "Importe libre",
+    aboEyebrow: "Bonos · pagas por adelantado, reservas cuando quieras",
     clubEyebrow: "App Lenoir Beauty", clubTitle: "Cada visita <em>tiene premio.</em>", clubText: "Con la app gratuita de Lenoir Beauty acumulas puntos y los canjeas por descuentos o productos gratis.",
-    st1t: "Descárgala gratis", st1p: "Para iPhone y Android.", st2t: "Acumula puntos", st2p: "En cada visita, por acciones en redes sociales y encuestas.", st3t: "Canjea", st3p: "Por descuentos o productos gratis en el estudio.",
+    st1t: "Muestra tu código QR", st1p: "En el estudio enseñas el QR de la app y el equipo te suma los puntos.", st2t: "Acumula puntos", st2p: "Por visitas, retos como «Follow us on Instagram» y encuestas.", st3t: "Canjea recompensas", st3p: "Cambia tus puntos por descuentos o productos gratis.",
     getOn: "Descárgala en", getOn2: "Disponible en", mkPoints: "Tus puntos", mk1: "Visita al estudio", mk2: "Acción en redes", mk3: "Encuesta", mk4: "Canjear por", mk5: "Descuento · producto gratis", mkNote: "Ilustración",
     abText: "<b>Nuevo:</b> la app de Lenoir Beauty: acumula puntos y canjea descuentos.", abBtn: "Descargar app", abClose: "Cerrar",
     showAll: "Ver los {n} looks", showLess: "Ver menos", revBy: "con",

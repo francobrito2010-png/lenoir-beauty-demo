@@ -360,20 +360,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .store svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
 .store span { display: flex; flex-direction: column; font: 400 18px/1.1 var(--serif); }
 .store small { font: 300 10px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
-.phone { position: relative; justify-self: center; width: min(280px, 72vw); aspect-ratio: 9 / 18.5; padding: 12px; border-radius: 44px; background: var(--ink); box-shadow: 0 50px 80px -40px rgba(0, 0, 0, .5); transform: rotate(4deg); }
-.phone__screen { height: 100%; border-radius: 34px; background: var(--bg); padding: 26px 18px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
-.phone__top { display: flex; align-items: center; gap: 10px; font: 400 20px/1 var(--serif); }
-.phone__top img { width: 34px; height: 34px; border-radius: 50%; }
-.phone__card { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 20px; background: linear-gradient(135deg, var(--blush), var(--peach)); }
-.phone__ring { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--paper); border-right-color: var(--rose); border-top-color: var(--rose); font-size: 20px; color: var(--cocoa); }
-.phone__lbl { font: 400 20px/1.1 var(--serif); }
-.phone__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.phone__list li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--paper); font-size: 13px; color: var(--ink-2); }
-.phone__list i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sage); font-style: normal; font-size: 12px; color: var(--ink); }
-.phone__reward { margin-top: auto; padding: 14px; border-radius: 16px; background: var(--ink); color: var(--bg); display: flex; flex-direction: column; gap: 4px; }
-.phone__reward span { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
-.phone__reward b { font: 400 18px/1.15 var(--serif); }
-.phone__note { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%) rotate(-4deg); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.club__shots { margin: 0; min-width: 0; }
+.club__rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 4px 14px; }
+.club__rail::-webkit-scrollbar { display: none; }
+.club__rail img { flex: 0 0 46%; width: 46%; height: auto; border-radius: 22px; scroll-snap-align: start; box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .35); background: #ece6ea; }
+.club__shots figcaption { margin-top: 6px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); text-align: center; }
 
 /* listón de la app */
 .appbar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 9px 50px 9px var(--pad); background: var(--paper); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); animation: fadeDown .5s var(--ease); }
@@ -565,7 +556,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .club { padding-left: 14px; padding-right: 14px; }
   .club__in { padding: 34px 22px 60px; border-radius: 28px; }
   .stores { flex-direction: column; }
-  .phone { width: 230px; }
+  .club__rail img { flex-basis: 62%; width: 62%; }
   .store { justify-content: flex-start; }
   .appbar { justify-content: flex-start; gap: 10px; padding: 8px 46px 8px 14px; font-size: 12.5px; line-height: 1.35; }
   .appbar__icon { display: none; }
