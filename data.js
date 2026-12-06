@@ -55,7 +55,7 @@ window.LB = {
         { de: "Manicure Deluxe", en: "Manicure Deluxe", v: [[75, 104, "Natur", "Natural"], [90, 134, "mit Shellac & Entfernung", "with Shellac & removal"]] },
         { de: "Manicure Quick mit Shellac", en: "Quick Manicure with Shellac", v: [[60, 94, "", ""]] },
         { de: "Nail Art Manicure", en: "Nail Art Manicure", from: true, v: [[105, 134, "", ""]] },
-        { de: "Nagelmodellage – Neuset", en: "Nail Extensions – New Set", v: [[135, 180, "Neuset", "New set"], [150, 200, "mit French / Glazed", "with French / Glazed"], [180, 244, "mit Nail Art", "with nail art"]] },
+        { best: true, de: "Nagelmodellage – Neuset", en: "Nail Extensions – New Set", v: [[135, 180, "Neuset", "New set"], [150, 200, "mit French / Glazed", "with French / Glazed"], [180, 244, "mit Nail Art", "with nail art"]] },
         { de: "Nagelreparatur", en: "Nail repair", v: [[30, 25, "", ""]] },
         { de: "Entfernung", en: "Removal", v: [[30, 25, "", ""]] }
       ] },
@@ -70,8 +70,8 @@ window.LB = {
     { id: "face", de: "Gesicht", en: "Face", img: "studio-facial-room", alt_de: "Behandlungsraum für Gesichtsbehandlungen", alt_en: "Facial treatment room",
       lead_de: "Hydrafacial™, Korean Glass Glow und die Signature-Gesichtsbehandlung.", lead_en: "Hydrafacial™, Korean Glass Glow and the signature facial.",
       items: [
-        { de: "Hydrafacial™", en: "Hydrafacial™", v: [[90, 200, "Deluxe", "Deluxe"], [105, 260, "Hydrafacial™ Body", "Hydrafacial™ Body"]] },
-        { de: "Korean Glass Glow Facial", en: "Korean Glass Glow Facial", v: [[60, 200, "", ""]] },
+        { best: true, de: "Hydrafacial™", en: "Hydrafacial™", v: [[90, 200, "Deluxe", "Deluxe"], [105, 260, "Hydrafacial™ Body", "Hydrafacial™ Body"]] },
+        { best: true, de: "Korean Glass Glow Facial", en: "Korean Glass Glow Facial", v: [[60, 200, "", ""]] },
         { de: "Die Gesichtsbehandlung", en: "The Signature Facial", v: [[105, 180, "+ Oberlippe & Augenbrauen", "+ upper lip & brows"], [105, 200, "+ Brauen zupfen & färben, Oberlippe", "+ brow shaping & tint, upper lip"]] },
         { de: "Stressout Facial", en: "Stressout Facial", v: [[50, 95, "", ""]] }
       ] },
@@ -89,7 +89,7 @@ window.LB = {
     { id: "makeup", de: "Make-up", en: "Make-up", img: "makeup-blue-portrait", alt_de: "Editorial Make-up in Pastellblau", alt_en: "Editorial make-up in powder blue",
       lead_de: "Vom Event-Look bis zum Brautstyling mit Probetermin.", lead_en: "From event looks to bridal styling with a trial.",
       items: [
-        { de: "Braut Make-up inkl. Probe", en: "Bridal make-up incl. trial", v: [[135, 550, "Make-up", "Make-up"], [180, 680, "Make-up & Frisur", "Make-up & hair"]] },
+        { best: true, de: "Braut Make-up inkl. Probe", en: "Bridal make-up incl. trial", v: [[135, 550, "Make-up", "Make-up"], [180, 680, "Make-up & Frisur", "Make-up & hair"]] },
         { de: "Braut Make-up", en: "Bridal make-up", v: [[75, 450, "", ""]] },
         { de: "Make-up", en: "Make-up", v: [[30, 100, "Quick, im Studio", "Quick, in studio"], [60, 200, "Event oder extern", "Event or on location"]] },
         { de: "Special Make-up", en: "Special make-up", v: [[45, 140, "", ""]] },

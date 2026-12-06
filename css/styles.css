@@ -81,7 +81,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .linkbtn { text-decoration: underline; text-underline-offset: 3px; font-size: inherit; color: inherit; }
 
 /* ---------- Franja superior (anuncio) ---------- */
-.topbar { height: 34px; overflow: hidden; background: var(--blush-2); font: 400 10.5px/34px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-2); }
+.topbar { height: 34px; overflow: hidden; background: var(--bg-2); font: 400 10.5px/34px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-2); }
 .topbar__in { display: flex; justify-content: center; gap: 22px; white-space: nowrap; padding: 0 16px; }
 .topbar__in i { font-style: normal; color: var(--rose); opacity: .6; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -254,6 +254,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .svc__tab { display: inline-flex; align-items: center; gap: 9px; }
 .svc__tab img { width: 28px; height: 28px; margin-left: -12px; border-radius: 50%; object-fit: cover; }
 #svcPanel { scroll-margin-top: calc(var(--hdr) + 84px); }
+.svc__best { display: inline-block; margin-left: 8px; padding: 4px 9px; border-radius: 20px; background: var(--ink); color: var(--bg); font: 500 9px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; vertical-align: middle; transform: translateY(-2px); }
 .svc__help { max-width: var(--max); margin: 40px auto 0; padding: 0 var(--pad); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
 .svc__help p { margin: 0; font-size: 16px; color: var(--ink-2); }
 .svc__help b { display: block; font: 400 26px/1.2 var(--serif); color: var(--ink); }
@@ -429,7 +430,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .visit__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.55) sepia(.12); }
 
 /* ---------- Pie (ref. Chillhouse, en blush) ---------- */
-.ftr { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--blush-2) 0%, var(--blush) 100%); color: var(--ink); padding: clamp(70px, 9vw, 110px) var(--pad) 120px; }
+.ftr { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--bg-2) 0%, var(--blush-2) 100%); color: var(--ink); padding: clamp(70px, 9vw, 110px) var(--pad) 120px; }
 .ftr__sky { position: absolute; inset: 0; pointer-events: none; }
 .ftr__sky i { position: absolute; font-style: normal; color: var(--paper); font-size: 12px; opacity: .3; animation: twinkle 4s ease-in-out infinite; }
 .ftr__sky i:nth-child(1) { left: 6%; top: 10%; } .ftr__sky i:nth-child(2) { left: 18%; top: 36%; animation-delay: .7s; font-size: 8px; }

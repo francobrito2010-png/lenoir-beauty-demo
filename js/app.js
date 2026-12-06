@@ -29,7 +29,7 @@
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     $$(".js-book").forEach(function (a) { a.href = D.booking[lang]; });
     $("#burger").setAttribute("aria-label", $("#drawer").hidden ? t("menuOpen") : t("menuClose"));
-    renderRatings(); renderSignature(); renderTabs(); renderPanel(); renderGallery(); renderLooks(); renderLove(); renderAbos(); renderHours();
+    renderRatings(); renderTabs(); renderPanel(); renderGallery(); renderLooks(); renderLove(); renderAbos(); renderHours();
   }
   $$(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -75,7 +75,7 @@
       '<div class="svc__visual"><figure><img src="img/' + s.img + '.webp" alt="' + esc(s["alt_" + lang]) + '" loading="lazy" width="600" height="750"></figure>' +
       '<div class="svc__cap"><p>' + esc(s["lead_" + lang]) + '</p><span>' + s.items.length + ' ' + t("treatments") + ' · ' + t("from") + ' ' + chf(min) + '</span></div></div>' +
       '<ul class="svc__list">' + s.items.map(function (it) {
-        return '<li class="svc__item"><h3>' + esc(it[lang]) + '</h3>' + it.v.map(function (v) {
+        return '<li class="svc__item"><h3>' + esc(it[lang]) + (it.best ? ' <span class="svc__best">Bestseller</span>' : '') + '</h3>' + it.v.map(function (v) {
           var name = lang === "de" ? v[2] : (lang === "es" && v[4]) || v[3];
           return '<a class="svc__var" href="' + D.booking[lang] + '"' + EXT + ' aria-label="' + esc(t("bookThis") + ': ' + it[lang] + (name ? ' – ' + name : '') + ', ' + chf(v[1])) + '">' +
             '<span class="vinfo">' + (name ? '<span class="vname">' + esc(name) + '</span>' : '') + '<span class="vdur">' + v[0] + ' ' + t("min") + '</span></span>' +
@@ -182,9 +182,8 @@
       return '<article class="look"><button type="button" class="look__img" data-i="' + i + '" aria-label="' + esc(name) + '">' +
         '<img src="img/' + l.img + '.webp" alt="' + esc(altOf(l)) + '" loading="lazy" width="600" height="750" draggable="false">' +
         '<span class="look__tag">' + esc(catName(l.cat)) + '</span>' +
-        (l.best ? '<span class="look__best">Bestseller</span>' : l.client ? '<span class="look__client">' + t("byClient") + '</span>' : '') + '</button>' +
-        '<div class="look__body"><p class="look__svc">' + esc(l["svc_" + lang]) + '</p><h3>' + esc(name) + '</h3>' +
-        '<div class="look__row"><span class="look__price"><small>' + t("from") + '</small> ' + chf(l.from) + '</span><a class="look__btn" href="' + D.booking[lang] + '"' + EXT + '>' + t("bookLook") + '</a></div></div></article>';
+        (l.client ? '<span class="look__client">' + t("byClient") + '</span>' : '') + '</button>' +
+        '<div class="look__body"><h3>' + esc(name) + '</h3><p class="look__svc">' + esc(l["svc_" + lang]) + '</p></div></article>';
     }).join("") || '<p class="looks__empty">–</p>';
     var more = $("#looksMore"); more.hidden = !cut && !(allOpen && list.length > LIMIT && !isPhone());
     more.textContent = cut ? t("showAll").replace("{n}", list.length) : t("showLess");
@@ -409,7 +408,7 @@
 
   $("#year").textContent = new Date().getFullYear();
   applyLang();
-  var dSig = dots($("#sigGrid"), $("#sigDots")), dGal = dots($("#gallery"), $("#galDots")), dLove = dots($("#loveWall"), $("#loveDots"));
+  var dSig = null, dGal = dots($("#gallery"), $("#galDots")), dLove = dots($("#loveWall"), $("#loveDots"));
   window.__dLooks = dots($("#looksGrid"), $("#looksDots"));
   $$(".lang button").forEach(function (b) { b.addEventListener("click", function () { if (dSig) dSig(); if (dGal) dGal(); if (dLove) dLove(); if (window.__dLooks) window.__dLooks(); }); });
 })();
