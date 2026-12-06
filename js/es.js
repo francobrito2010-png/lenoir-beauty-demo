@@ -37,7 +37,7 @@
     heroLead: "Nail art, Hydrafacial™, faciales glow, cejas y pestañas y maquillaje, en el corazón de Zúrich, a dos minutos de Paradeplatz.",
     heroCta2: "Tratamientos y precios",
     heroProof: "4,9 de 1.948 opiniones verificadas",
-    heroAlt: "Lounge de pedicura con letrero de neón rosa Lenoir Beauty", heroCardAlt: "Manicura francesa en nude",
+    heroAlt: "Nail bar y recepción del estudio Lenoir Beauty en Rennweg", heroWho: "Fundadora y maquilladora",
     fact1: "primer estudio en Zúrich", fact2: "tarjeta o efectivo",
     sigEyebrow: "Signature", sigTitle: "Los favoritos de nuestras clientas",
     svcEyebrow: "Tratamientos y precios", svcTitle: "Todo lo que te hace brillar.",

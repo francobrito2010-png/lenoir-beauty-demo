@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="img/logo-badge-180.png">
 <link rel="preload" href="fonts/CormorantGaramond-300-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Jost-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/studio-neon-bath.webp" as="image" fetchpriority="high">
+<link rel="preload" href="img/studio-overview.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
@@ -120,17 +120,16 @@
     </div>
     <div class="hero__media">
       <figure class="hero__main">
-        <img src="img/studio-neon-bath.webp" width="1400" height="2114" alt="Pediküre-Lounge mit rosa Neonschrift Lenoir Beauty" data-i18n-alt="heroAlt" fetchpriority="high">
+        <img src="img/studio-overview.webp" width="1400" height="2114" alt="Nail Bar und Empfang im Studio Lenoir Beauty am Rennweg" data-i18n-alt="heroAlt" fetchpriority="high">
       </figure>
-      <figure class="hero__card">
-        <img src="img/nails-french.webp" width="1200" height="1200" alt="French Manicure in Nude" data-i18n-alt="heroCardAlt" loading="lazy">
-      </figure>
-      <!-- Sello giratorio: diseño Franco Brito -->
-      <svg class="hero__seal" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-        <text><textPath href="#sealPath" startOffset="0" textLength="486" lengthAdjust="spacing">LENOIR BEAUTY ✦ RENNWEG 22 ✦ ZÜRICH ✦ SINCE 2019 ✦ </textPath></text>
-        <circle cx="100" cy="100" r="3"/>
-      </svg>
+      <a class="hero__card" href="#eleonora">
+        <img src="img/eleonora.webp" width="1000" height="1778" alt="Eleonora Berlingieri, Gründerin von Lenoir Beauty" data-i18n-alt="founderAlt">
+        <span class="hero__who"><b>Eleonora Berlingieri</b><small data-i18n="heroWho">Gründerin &amp; Make-up Artist</small></span>
+      </a>
+      <a class="hero__award" href="https://www.treatwell.ch/ort/lenoir-beauty/" target="_blank" rel="noopener">
+        <span class="hero__award-ic" aria-hidden="true">✦</span>
+        <span><small>Treatwell</small><b>Top Rated 2025</b></span>
+      </a>
     </div>
     <a class="hero__scroll" href="#vertrauen" aria-label="Weiter nach unten"><span></span></a>
   </section>
@@ -352,7 +351,7 @@
       <a class="btn btn--ink js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
     </div>
     <div class="visit__map" id="map">
-      <img src="img/studio-overview.webp" width="1400" height="2114" alt="" loading="lazy" class="visit__mapbg">
+      <img src="img/studio-neon-bath.webp" width="1400" height="2114" alt="" loading="lazy" class="visit__mapbg">
       <div class="visit__consent">
         <p data-i18n="mapText">Die Karte wird von Google Maps geladen. Dabei werden Daten an Google übertragen.</p>
         <button class="btn btn--line" id="loadMap" type="button" data-i18n="mapBtn">Karte anzeigen</button>
