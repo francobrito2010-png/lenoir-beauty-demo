@@ -552,10 +552,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 820px) {
   :root { --hdr: 66px; }
   body { font-size: 16px; }
-  .hdr { grid-template-columns: 1fr auto; gap: 10px; }
-  .hdr__logo { order: 1; justify-self: start; gap: 9px; }
-    .hdr__burger { order: 2; justify-self: end; }
-  .hdr__acts { display: none; }
+  .hdr { grid-template-columns: 1fr auto 1fr; gap: 6px; }
+  .hdr__acts { order: 0; display: flex; justify-self: start; }
+  .hdr__acts .lang { display: inline-flex; padding: 2px; }
+  .hdr__acts .lang button { min-width: 27px; min-height: 26px; font-size: 9.5px; letter-spacing: .08em; }
+  .hdr__book { display: none; }
+  .hdr__logo { order: 1; justify-self: center; gap: 8px; }
+  .hdr__burger { order: 2; justify-self: end; margin-right: -8px; }
   .hdr__badge { width: 34px; height: 34px; }
   .wordmark { font-size: 21px; letter-spacing: .26em; margin-right: -.26em; }
   .wordmark__sub { font-size: 6.5px; letter-spacing: .36em; margin-right: -.36em; margin-top: 5px; }
