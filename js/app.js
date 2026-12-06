@@ -13,7 +13,7 @@
 
   /* ---------- Idioma ---------- */
   var lang = (function () {
-    try { var s = localStorage.getItem("lb-lang"); if (s === "de" || s === "en") return s; } catch (e) {}
+    try { var s = localStorage.getItem("lb-lang"); if (s === "de" || s === "en" || s === "es") return s; } catch (e) {}
     var n = (navigator.languages && navigator.languages[0]) || navigator.language || "de";
     return /^de/i.test(n) ? "de" : (/^en/i.test(n) ? "en" : "de");
   })();
@@ -43,7 +43,7 @@
   function renderRatings() {
     $("#ratings").innerHTML = D.ratings.map(function (r) {
       var score = lang === "en" ? r.score.replace(",", ".") : r.score;
-      var count = lang === "en" ? r.count.replace("’", ",") : r.count;
+      var count = lang === "en" ? r.count.replace("’", ",") : lang === "es" ? r.count.replace("’", ".") : r.count;
       return '<li><a href="' + esc(r.url) + '"' + EXT + '><strong>' + score + '<small>★</small></strong><span>' + esc(r.src) + ' · ' + count + ' ' + t("reviews") + '</span></a></li>';
     }).join("");
   }
@@ -73,7 +73,7 @@
       '<div class="svc__visual"><figure><img src="img/' + s.img + '.webp" alt="' + esc(s["alt_" + lang]) + '" loading="lazy" width="600" height="750"></figure><p>' + esc(s["lead_" + lang]) + '</p></div>' +
       '<ul class="svc__list">' + s.items.map(function (it) {
         return '<li class="svc__item"><h3>' + esc(it[lang]) + '</h3>' + it.v.map(function (v) {
-          var name = lang === "de" ? v[2] : v[3];
+          var name = lang === "de" ? v[2] : (lang === "es" && v[4]) || v[3];
           return '<div class="svc__var"><span class="vname">' + esc(name) + '</span><span class="vdur">' + v[0] + ' ' + t("min") + '</span>' +
             '<span class="vprice">' + (it.from ? t("from") + ' ' : '') + chf(v[1]) + '</span>' +
             '<a class="vbook" href="' + D.booking[lang] + '"' + EXT + ' aria-label="' + esc(t("bookThis") + ': ' + it[lang] + (name ? ' – ' + name : '')) + '">' + t("bookThis") + '</a></div>';
@@ -98,10 +98,10 @@
 
   /* ---------- Galería + lightbox ---------- */
   var gi = 0, lastFocus = null, dragMoved = false, lbList = [];
-  var galItems = function () { return D.gallery.map(function (g) { return { img: g[0], cap: lang === "de" ? g[1] : g[2] }; }); };
+  var galItems = function () { return D.gallery.map(function (g) { return { img: g[0], cap: lang === "de" ? g[1] : (lang === "es" && g[3]) || g[2] }; }); };
   function renderGallery() {
     $("#gallery").innerHTML = D.gallery.map(function (g, i) {
-      var cap = lang === "de" ? g[1] : g[2];
+      var cap = lang === "de" ? g[1] : (lang === "es" && g[3]) || g[2];
       return '<figure><button type="button" data-i="' + i + '"><img src="img/' + g[0] + '.webp" alt="' + esc(cap) + '" loading="lazy" width="700" height="933" draggable="false"></button><figcaption>' + esc(cap) + '</figcaption></figure>';
     }).join("");
   }
@@ -193,14 +193,14 @@
   function renderLove() {
     $("#loveScore").innerHTML = D.ratings.map(function (r) {
       var score = lang === "en" ? r.score.replace(",", ".") : r.score;
-      var count = lang === "en" ? r.count.replace("’", ",") : r.count;
+      var count = lang === "en" ? r.count.replace("’", ",") : lang === "es" ? r.count.replace("’", ".") : r.count;
       return '<a href="' + esc(r.url) + '"' + EXT + '><b>' + score + '</b><span class="stars" aria-hidden="true">★★★★★</span>' + esc(r.src) + ' · ' + count + '</a>';
     }).join("");
     var out = [], photos = D.lovePhotos;
     D.reviews.forEach(function (r, i) {
       out.push('<figure class="lcard"><div class="lcard__q"><span class="mark" aria-hidden="true">“</span><blockquote>' + esc(r.text) + '</blockquote>' +
         '<figcaption><span><b>' + esc(r.who) + '</b> · ' + esc(r.src) + '</span><span class="stars" aria-hidden="true">★★★★★</span></figcaption></div></figure>');
-      if (photos[i]) out.push('<figure class="lcard lcard--photo"><img src="img/' + photos[i][0] + '.webp" alt="' + esc(lang === "de" ? photos[i][1] : photos[i][2]) + '" loading="lazy" width="600" height="800" draggable="false"></figure>');
+      if (photos[i]) out.push('<figure class="lcard lcard--photo"><img src="img/' + photos[i][0] + '.webp" alt="' + esc(lang === "de" ? photos[i][1] : (lang === "es" && photos[i][3]) || photos[i][2]) + '" loading="lazy" width="600" height="800" draggable="false"></figure>');
     });
     $("#loveWall").innerHTML = out.join("");
   }
