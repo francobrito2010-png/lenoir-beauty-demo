@@ -3,6 +3,11 @@
 (function () {
   "use strict";
   window.I18N.es = {
+    helpP: "Llámanos y te asesoramos.",
+    helpT: "¿No sabes qué elegir?",
+    treatments: "tratamientos",
+    navGift: "Tarjetas regalo y app",
+    navPrices: "Precios y tratamientos",
     mkEarn: "Puntos en cada visita",
     mkBenefits: "Ver ventajas",
     mkToday: "hoy",
@@ -40,7 +45,7 @@
     heroAlt: "Nail bar y recepción del estudio Lenoir Beauty en Rennweg", heroWho: "Fundadora y maquilladora",
     fact1: "primer estudio en Zúrich", fact2: "tarjeta o efectivo",
     sigEyebrow: "Signature", sigTitle: "Los favoritos de nuestras clientas",
-    svcEyebrow: "Tratamientos y precios", svcTitle: "Todo lo que te hace brillar.",
+    svcEyebrow: "Tratamientos y precios", svcTitle: "Precios y tratamientos",
     svcNote: "Precios en CHF, con duración. Reserva directamente en nuestro calendario online.",
     manifesto: "«La belleza está en todo lo que te rodea.»", manifestoCite: "Nuestro manifiesto",
     studioEyebrow: "El estudio", studioTitle: "Un palacio de belleza en el Distrito 1.",

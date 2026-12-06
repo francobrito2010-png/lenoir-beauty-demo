@@ -47,7 +47,7 @@
 
 <header class="hdr" id="hdr">
   <nav class="hdr__nav" aria-label="Hauptmenü">
-    <a href="#behandlungen" data-i18n="nav1">Behandlungen</a>
+    <a href="#behandlungen" data-i18n="navPrices">Preise &amp; Behandlungen</a>
     <a href="#lookbook" data-i18n="nav8">Lookbook</a>
     <a href="#studio" data-i18n="nav2">Studio</a>
     <a href="#eleonora" data-i18n="nav3">Über uns</a>
@@ -58,7 +58,6 @@
     <img class="hdr__badge" src="img/logo-badge.webp" width="40" height="40" alt="">
     <span class="hdr__words"><span class="wordmark">Lenoir</span><span class="wordmark__sub">Beauty &amp; Make Up</span></span>
   </a>
-  <a class="hdr__menu" href="#behandlungen" data-i18n="prices">Preise</a>
   <div class="hdr__acts">
     <div class="lang" role="group" aria-label="Sprache / Language">
       <button type="button" data-lang="de" aria-pressed="true">DE</button>
@@ -71,15 +70,16 @@
 
 <div class="drawer" id="drawer" hidden>
   <nav aria-label="Menü">
-    <a href="#behandlungen" data-i18n="nav1">Behandlungen</a>
+    <a href="#behandlungen" data-i18n="navPrices">Preise &amp; Behandlungen</a>
     <a href="#signature" data-i18n="nav6">Signature</a>
-    <a href="#lookbook" data-i18n="nav8">Lookbook</a>
+    <a href="#lookbook" data-i18n="nav8">Katalog</a>
+    <a href="#bewertungen" data-i18n="nav4">Bewertungen</a>
     <a href="#studio" data-i18n="nav2">Studio</a>
     <a href="#eleonora" data-i18n="nav3">Über uns</a>
-    <a href="#bewertungen" data-i18n="nav4">Bewertungen</a>
-    <a href="#geschenk" data-i18n="nav7">Shop &amp; Gutscheine</a>
+    <a href="#geschenk" data-i18n="navGift">Gutscheine &amp; App</a>
     <a href="#kontakt" data-i18n="nav5">Kontakt</a>
   </nav>
+  <a class="btn btn--ink drawer__book js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
   <div class="drawer__foot">
     <div class="lang" role="group" aria-label="Sprache / Language">
       <button type="button" data-lang="de" aria-pressed="true">DE</button>
@@ -91,13 +91,6 @@
 </div>
 
 <main id="main">
-
-  <aside class="appbar" id="appbar" hidden>
-    <span class="appbar__icon" aria-hidden="true"><img src="img/logo-badge.webp" alt="" width="34" height="34"></span>
-    <p data-i18n-html="abText"><b>Neu:</b> die Lenoir Beauty App – Punkte sammeln, Rabatte einlösen.</p>
-    <a class="appbar__btn js-applink" href="https://apps.apple.com/us/app/lenoir-beauty/id6757949841" target="_blank" rel="noopener" data-i18n="abBtn">App laden</a>
-    <button type="button" class="appbar__x" id="appbarX" aria-label="Schliessen" data-i18n-aria="abClose">×</button>
-  </aside>
 
   <!-- HERO -->
   <section class="hero" id="top">
@@ -124,7 +117,7 @@
       </figure>
       <a class="hero__card" href="#eleonora">
         <img src="img/eleonora.webp" width="1000" height="1778" alt="Eleonora Berlingieri, Gründerin von Lenoir Beauty" data-i18n-alt="founderAlt">
-        <span class="hero__who"><b>Eleonora Berlingieri</b><small data-i18n="heroWho">Gründerin &amp; Make-up Artist</small></span>
+        <span class="hero__who"><b>Eleonora</b><small data-i18n="heroWho">Gründerin &amp; Make-up Artist</small></span>
       </a>
       <a class="hero__award" href="https://www.treatwell.ch/ort/lenoir-beauty/" target="_blank" rel="noopener">
         <span class="hero__award-ic" aria-hidden="true">✦</span>
@@ -152,6 +145,114 @@
     <div class="sig__grid" id="sigGrid"></div>
     <div class="dots" id="sigDots" aria-hidden="true"></div>
     <p class="swipe-hint"><span data-i18n="swipe">Wischen oder ziehen</span> <span aria-hidden="true">→</span></p>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="svc" id="behandlungen">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-i18n="svcEyebrow">Behandlungen &amp; Preise</p>
+        <h2 class="sec-title" data-i18n="svcTitle">Preise &amp; Behandlungen</h2>
+      </div>
+      <p class="sec-note" data-i18n="svcNote">Preise in CHF, inklusive Dauer. Buchung direkt in unserem Online-Kalender.</p>
+    </header>
+    <div class="svc__tabs" role="tablist" id="svcTabs" aria-label="Kategorien"></div>
+    <div class="svc__panel" id="svcPanel" role="tabpanel" aria-live="polite"></div>
+    <div class="svc__help">
+      <p><b data-i18n="helpT">Unsicher, was zu Ihnen passt?</b> <span data-i18n="helpP">Rufen Sie uns an – wir beraten Sie gern.</span></p>
+      <div class="svc__helpbtns">
+        <a class="btn btn--ink js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
+        <a class="btn btn--ghost" href="tel:+41765629175">+41 76 562 91 75</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG: catálogo de venta por servicio (ref. Chillhouse) (ref. Chillhouse "Shop by color") -->
+  <section class="looks" id="lookbook">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-i18n="looksEyebrow">Lookbook</p>
+        <h2 class="sec-title" data-i18n-html="looksTitle">Finden Sie Ihren <em>Look.</em></h2>
+      </div>
+      <p class="sec-note" data-i18n="looksNote">Echte Arbeiten und Räume aus unserem Studio: Nägel, Make-up, Brauen &amp; Wimpern, Facials und mehr. Kategorie wählen und direkt buchen.</p>
+    </header>
+    <div class="swatches" id="swatches" role="group" aria-label="Kategorien" data-i18n-aria="looksAria"></div>
+    <div class="looks__grid" id="looksGrid"></div>
+    <div class="dots" id="looksDots" aria-hidden="true"></div>
+    <div class="looks__more"><button type="button" class="btn btn--line" id="looksMore" hidden></button></div>
+    <div class="looks__foot"><a class="btn btn--line" href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener" data-i18n="looksMore">Mehr auf Instagram</a></div>
+  </section>
+
+  <!-- KUNDINNEN-LIEBE (ref. Chillhouse "Words from our favorite humans") -->
+  <section class="love" id="bewertungen">
+    <header class="sec-head sec-head--center">
+      <p class="eyebrow" data-i18n="revEyebrow">Bewertungen</p>
+      <h2 class="sec-title" data-i18n-html="loveTitle">Worte unserer <em>Lieblingskundinnen</em></h2>
+    </header>
+    <div class="love__score" id="loveScore"></div>
+    <div class="love__wall" id="loveWall" tabindex="0" aria-label="Bewertungen"></div>
+    <div class="dots" id="loveDots" aria-hidden="true"></div>
+    <p class="love__note" data-i18n="revNote">Verifizierte Bewertungen, unverändert übernommen von Treatwell und Salonkee.</p>
+  </section>
+
+  <!-- ESTUDIO -->
+  <section class="studio" id="studio">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-i18n="studioEyebrow">Das Studio</p>
+        <h2 class="sec-title" data-i18n="studioTitle">Ein Beauty Palace im Kreis 1.</h2>
+      </div>
+      <p class="sec-note" data-i18n="studioNote">Seit Mai 2022 am Rennweg 22: hell, ruhig und mit Liebe zum Detail eingerichtet.</p>
+    </header>
+    <div class="studio__rail" id="gallery" tabindex="0" aria-label="Fotogalerie"></div>
+    <div class="dots" id="galDots" aria-hidden="true"></div>
+    <div class="studio__foot">
+      <p class="studio__hint"><span data-i18n="swipe">Wischen oder ziehen</span> <span aria-hidden="true">→</span></p>
+      <a class="btn btn--line" href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener"><span class="ig-lbl"><span data-i18n="igBtn">Mehr auf Instagram</span> · </span>@lenoirbeautyandmakeup</a>
+    </div>
+  </section>
+
+  <!-- ELEONORA -->
+  <section class="founder" id="eleonora">
+   <div class="founder__in">
+    <figure class="founder__img">
+      <img src="img/eleonora.webp" width="1000" height="1778" alt="Eleonora Berlingieri, Gründerin von Lenoir Beauty" data-i18n-alt="founderAlt" loading="lazy">
+    </figure>
+    <div class="founder__text">
+      <p class="eyebrow" data-i18n="founderEyebrow">Die Gründerin</p>
+      <h2 class="sec-title">Eleonora Berlingieri</h2>
+      <p data-i18n="founderP1">Eleonora begann als Make-up Artist und Beauty-Expertin. 2015 schloss sie bei Maria Schweizer in Zürich ab und spezialisierte sich danach an der AOFM in London auf Make-up und Beauty Consulting.</p>
+      <p data-i18n="founderP2">Nach Fashion Weeks in ganz Europa eröffnete sie 2019 ihr erstes Studio am Bellevue – mit einer Stammkundschaft, die teils Monate auf einen Termin wartete. Im Mai 2022 folgte der Beauty Palace am Rennweg.</p>
+      <ol class="timeline">
+        <li><b>2015</b><span data-i18n="tl1">Maria Schweizer Zürich · AOFM London</span></li>
+        <li><b>2019</b><span data-i18n="tl2">Erstes Studio am Bellevue</span></li>
+        <li><b>2022</b><span data-i18n="tl3">Beauty Palace am Rennweg 22</span></li>
+      </ol>
+      <p class="founder__sign" aria-hidden="true">Eleonora</p>
+    </div>
+   </div>
+  </section>
+
+  <!-- CITA MANIFIESTO -->
+  <section class="manifesto">
+    <img class="manifesto__bg" src="img/studio-polish-wall.webp" width="1800" height="1192" alt="" loading="lazy">
+    <blockquote>
+      <p data-i18n="manifesto">«Beauty is everywhere around you.»</p>
+      <cite data-i18n="manifestoCite">Unser Manifest</cite>
+    </blockquote>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="care">
+    <div class="care__imgs">
+      <img src="img/ritual-products.webp" width="1200" height="1500" alt="Pflegeprodukte auf Marmortablett" data-i18n-alt="careAlt1" loading="lazy">
+      <img src="img/products-polish.webp" width="1200" height="1812" alt="Nagellacke auf Marmor" data-i18n-alt="careAlt2" loading="lazy">
+    </div>
+    <div class="care__text">
+      <p class="eyebrow" data-i18n="careEyebrow">Unsere Produkte</p>
+      <h2 class="sec-title" data-i18n="careTitle">Nur hochwertige, tierversuchsfreie Pflege.</h2>
+      <p data-i18n="careP">Bei Lenoir Beauty arbeiten wir ausschliesslich mit hochwertigen, cruelty-free und innovativen Produkten – und nehmen uns Zeit für jede Kundin und jeden Kunden.</p>
+    </div>
   </section>
 
   <!-- SHOP: Gutscheine + Abos (venta directa en Salonkee) -->
@@ -231,107 +332,6 @@
         </div>
         <span class="phone__note" data-i18n="mkNote">Illustration nach der App</span>
       </div>
-    </div>
-  </section>
-
-  <!-- KATALOG: catálogo de venta por servicio (ref. Chillhouse) (ref. Chillhouse "Shop by color") -->
-  <section class="looks" id="lookbook">
-    <header class="sec-head sec-head--split">
-      <div>
-        <p class="eyebrow" data-i18n="looksEyebrow">Lookbook</p>
-        <h2 class="sec-title" data-i18n-html="looksTitle">Finden Sie Ihren <em>Look.</em></h2>
-      </div>
-      <p class="sec-note" data-i18n="looksNote">Echte Arbeiten und Räume aus unserem Studio: Nägel, Make-up, Brauen &amp; Wimpern, Facials und mehr. Kategorie wählen und direkt buchen.</p>
-    </header>
-    <div class="swatches" id="swatches" role="group" aria-label="Kategorien" data-i18n-aria="looksAria"></div>
-    <div class="looks__grid" id="looksGrid"></div>
-    <div class="dots" id="looksDots" aria-hidden="true"></div>
-    <div class="looks__more"><button type="button" class="btn btn--line" id="looksMore" hidden></button></div>
-    <div class="looks__foot"><a class="btn btn--line" href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener" data-i18n="looksMore">Mehr auf Instagram</a></div>
-  </section>
-
-  <!-- SERVICIOS -->
-  <section class="svc" id="behandlungen">
-    <header class="sec-head sec-head--split">
-      <div>
-        <p class="eyebrow" data-i18n="svcEyebrow">Behandlungen &amp; Preise</p>
-        <h2 class="sec-title" data-i18n="svcTitle">Alles, was Sie schön macht.</h2>
-      </div>
-      <p class="sec-note" data-i18n="svcNote">Preise in CHF, inklusive Dauer. Buchung direkt in unserem Online-Kalender.</p>
-    </header>
-    <div class="svc__tabs" role="tablist" id="svcTabs" aria-label="Kategorien"></div>
-    <div class="svc__panel" id="svcPanel" role="tabpanel" aria-live="polite"></div>
-  </section>
-
-  <!-- CITA MANIFIESTO -->
-  <section class="manifesto">
-    <img class="manifesto__bg" src="img/studio-polish-wall.webp" width="1800" height="1192" alt="" loading="lazy">
-    <blockquote>
-      <p data-i18n="manifesto">«Beauty is everywhere around you.»</p>
-      <cite data-i18n="manifestoCite">Unser Manifest</cite>
-    </blockquote>
-  </section>
-
-  <!-- ESTUDIO -->
-  <section class="studio" id="studio">
-    <header class="sec-head sec-head--split">
-      <div>
-        <p class="eyebrow" data-i18n="studioEyebrow">Das Studio</p>
-        <h2 class="sec-title" data-i18n="studioTitle">Ein Beauty Palace im Kreis 1.</h2>
-      </div>
-      <p class="sec-note" data-i18n="studioNote">Seit Mai 2022 am Rennweg 22: hell, ruhig und mit Liebe zum Detail eingerichtet.</p>
-    </header>
-    <div class="studio__rail" id="gallery" tabindex="0" aria-label="Fotogalerie"></div>
-    <div class="dots" id="galDots" aria-hidden="true"></div>
-    <div class="studio__foot">
-      <p class="studio__hint"><span data-i18n="swipe">Wischen oder ziehen</span> <span aria-hidden="true">→</span></p>
-      <a class="btn btn--line" href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener"><span class="ig-lbl"><span data-i18n="igBtn">Mehr auf Instagram</span> · </span>@lenoirbeautyandmakeup</a>
-    </div>
-  </section>
-
-  <!-- ELEONORA -->
-  <section class="founder" id="eleonora">
-   <div class="founder__in">
-    <figure class="founder__img">
-      <img src="img/eleonora.webp" width="1000" height="1778" alt="Eleonora Berlingieri, Gründerin von Lenoir Beauty" data-i18n-alt="founderAlt" loading="lazy">
-    </figure>
-    <div class="founder__text">
-      <p class="eyebrow" data-i18n="founderEyebrow">Die Gründerin</p>
-      <h2 class="sec-title">Eleonora Berlingieri</h2>
-      <p data-i18n="founderP1">Eleonora begann als Make-up Artist und Beauty-Expertin. 2015 schloss sie bei Maria Schweizer in Zürich ab und spezialisierte sich danach an der AOFM in London auf Make-up und Beauty Consulting.</p>
-      <p data-i18n="founderP2">Nach Fashion Weeks in ganz Europa eröffnete sie 2019 ihr erstes Studio am Bellevue – mit einer Stammkundschaft, die teils Monate auf einen Termin wartete. Im Mai 2022 folgte der Beauty Palace am Rennweg.</p>
-      <ol class="timeline">
-        <li><b>2015</b><span data-i18n="tl1">Maria Schweizer Zürich · AOFM London</span></li>
-        <li><b>2019</b><span data-i18n="tl2">Erstes Studio am Bellevue</span></li>
-        <li><b>2022</b><span data-i18n="tl3">Beauty Palace am Rennweg 22</span></li>
-      </ol>
-      <p class="founder__sign" aria-hidden="true">Eleonora</p>
-    </div>
-   </div>
-  </section>
-
-  <!-- KUNDINNEN-LIEBE (ref. Chillhouse "Words from our favorite humans") -->
-  <section class="love" id="bewertungen">
-    <header class="sec-head sec-head--center">
-      <p class="eyebrow" data-i18n="revEyebrow">Bewertungen</p>
-      <h2 class="sec-title" data-i18n-html="loveTitle">Worte unserer <em>Lieblingskundinnen</em></h2>
-    </header>
-    <div class="love__score" id="loveScore"></div>
-    <div class="love__wall" id="loveWall" tabindex="0" aria-label="Bewertungen"></div>
-    <div class="dots" id="loveDots" aria-hidden="true"></div>
-    <p class="love__note" data-i18n="revNote">Verifizierte Bewertungen, unverändert übernommen von Treatwell und Salonkee.</p>
-  </section>
-
-  <!-- PRODUCTOS -->
-  <section class="care">
-    <div class="care__imgs">
-      <img src="img/ritual-products.webp" width="1200" height="1500" alt="Pflegeprodukte auf Marmortablett" data-i18n-alt="careAlt1" loading="lazy">
-      <img src="img/products-polish.webp" width="1200" height="1812" alt="Nagellacke auf Marmor" data-i18n-alt="careAlt2" loading="lazy">
-    </div>
-    <div class="care__text">
-      <p class="eyebrow" data-i18n="careEyebrow">Unsere Produkte</p>
-      <h2 class="sec-title" data-i18n="careTitle">Nur hochwertige, tierversuchsfreie Pflege.</h2>
-      <p data-i18n="careP">Bei Lenoir Beauty arbeiten wir ausschliesslich mit hochwertigen, cruelty-free und innovativen Produkten – und nehmen uns Zeit für jede Kundin und jeden Kunden.</p>
     </div>
   </section>
 

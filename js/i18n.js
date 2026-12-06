@@ -1,6 +1,11 @@
 /* Textos DE / EN. Los textos de la fundadora y del manifiesto vienen de su web actual (traducidos). */
 window.I18N = {
   de: {
+    helpP: "Rufen Sie uns an – wir beraten Sie gern.",
+    helpT: "Unsicher, was zu Ihnen passt?",
+    treatments: "Behandlungen",
+    navGift: "Gutscheine & App",
+    navPrices: "Preise & Behandlungen",
     mkEarn: "Punkte bei jedem Besuch",
     mkBenefits: "Vorteile ansehen",
     mkToday: "heute",
@@ -33,7 +38,7 @@ window.I18N = {
     heroAlt: "Nail Bar und Empfang im Studio Lenoir Beauty am Rennweg", heroWho: "Gründerin & Make-up Artist",
     fact1: "erstes Studio in Zürich", fact2: "Karte oder bar",
     sigEyebrow: "Signature", sigTitle: "Die Lieblinge unserer Kundinnen",
-    svcEyebrow: "Behandlungen & Preise", svcTitle: "Alles, was Sie schön macht.",
+    svcEyebrow: "Behandlungen & Preise", svcTitle: "Preise & Behandlungen",
     svcNote: "Preise in CHF, inklusive Dauer. Buchung direkt in unserem Online-Kalender.",
     manifesto: "«Beauty is everywhere around you.»", manifestoCite: "Unser Manifest",
     studioEyebrow: "Das Studio", studioTitle: "Ein Beauty Palace im Kreis 1.",
@@ -64,6 +69,11 @@ window.I18N = {
     copyMsg: "Dieser Inhalt ist geschützt – Demo von Franco Brito."
   },
   en: {
+    helpP: "Give us a call – we're happy to advise.",
+    helpT: "Not sure what suits you?",
+    treatments: "treatments",
+    navGift: "Gift cards & app",
+    navPrices: "Prices & treatments",
     mkEarn: "Points on every visit",
     mkBenefits: "View benefits",
     mkToday: "today",
@@ -101,7 +111,7 @@ window.I18N = {
     heroAlt: "Nail bar and reception at the Lenoir Beauty studio on Rennweg", heroWho: "Founder & make-up artist",
     fact1: "first studio in Zurich", fact2: "card or cash",
     sigEyebrow: "Signature", sigTitle: "Our clients’ favourites",
-    svcEyebrow: "Treatments & prices", svcTitle: "Everything that makes you glow.",
+    svcEyebrow: "Treatments & prices", svcTitle: "Prices & treatments",
     svcNote: "Prices in CHF, duration included. Book directly in our online calendar.",
     manifesto: "“Beauty is everywhere around you.”", manifestoCite: "Our manifesto",
     studioEyebrow: "The studio", studioTitle: "A beauty palace in District 1.",

@@ -63,20 +63,24 @@
   var cat = 0;
   function renderTabs() {
     $("#svcTabs").innerHTML = D.services.map(function (s, i) {
-      return '<button type="button" class="svc__tab" role="tab" id="tab-' + s.id + '" aria-controls="svcPanel" aria-selected="' + (i === cat) + '" tabindex="' + (i === cat ? 0 : -1) + '" data-i="' + i + '">' + esc(s[lang]) + '</button>';
+      return '<button type="button" class="svc__tab" role="tab" id="tab-' + s.id + '" aria-controls="svcPanel" aria-selected="' + (i === cat) + '" tabindex="' + (i === cat ? 0 : -1) + '" data-i="' + i + '"><img src="img/' + s.img + '.webp" alt="" width="28" height="28" loading="lazy">' + esc(s[lang]) + '</button>';
     }).join("");
   }
   function renderPanel() {
     var s = D.services[cat];
+    var all = []; s.items.forEach(function (it) { it.v.forEach(function (v) { all.push(v[1]); }); });
+    var min = Math.min.apply(null, all);
     $("#svcPanel").setAttribute("aria-labelledby", "tab-" + s.id);
     $("#svcPanel").innerHTML =
-      '<div class="svc__visual"><figure><img src="img/' + s.img + '.webp" alt="' + esc(s["alt_" + lang]) + '" loading="lazy" width="600" height="750"></figure><p>' + esc(s["lead_" + lang]) + '</p></div>' +
+      '<div class="svc__visual"><figure><img src="img/' + s.img + '.webp" alt="' + esc(s["alt_" + lang]) + '" loading="lazy" width="600" height="750"></figure>' +
+      '<div class="svc__cap"><p>' + esc(s["lead_" + lang]) + '</p><span>' + s.items.length + ' ' + t("treatments") + ' · ' + t("from") + ' ' + chf(min) + '</span></div></div>' +
       '<ul class="svc__list">' + s.items.map(function (it) {
         return '<li class="svc__item"><h3>' + esc(it[lang]) + '</h3>' + it.v.map(function (v) {
           var name = lang === "de" ? v[2] : (lang === "es" && v[4]) || v[3];
-          return '<div class="svc__var"><span class="vname">' + esc(name) + '</span><span class="vdur">' + v[0] + ' ' + t("min") + '</span>' +
-            '<span class="vprice">' + (it.from ? t("from") + ' ' : '') + chf(v[1]) + '</span>' +
-            '<a class="vbook" href="' + D.booking[lang] + '"' + EXT + ' aria-label="' + esc(t("bookThis") + ': ' + it[lang] + (name ? ' – ' + name : '')) + '">' + t("bookThis") + '</a></div>';
+          return '<a class="svc__var" href="' + D.booking[lang] + '"' + EXT + ' aria-label="' + esc(t("bookThis") + ': ' + it[lang] + (name ? ' – ' + name : '') + ', ' + chf(v[1])) + '">' +
+            '<span class="vinfo">' + (name ? '<span class="vname">' + esc(name) + '</span>' : '') + '<span class="vdur">' + v[0] + ' ' + t("min") + '</span></span>' +
+            '<span class="vprice">' + (it.from ? '<small>' + t("from") + '</small> ' : '') + chf(v[1]) + '</span>' +
+            '<span class="vgo" aria-hidden="true">→</span></a>';
         }).join("") + '</li>';
       }).join("") + '</ul>';
   }
@@ -89,7 +93,8 @@
     bar.scrollTo({ left: tab.offsetLeft - bar.clientWidth / 2 + tab.clientWidth / 2, behavior: reduced ? "auto" : "smooth" });
   }
   $("#svcTabs").addEventListener("click", function (e) {
-    var b = e.target.closest(".svc__tab"); if (b) selectCat(+b.getAttribute("data-i"), false);
+    var b = e.target.closest(".svc__tab"); if (!b) return; selectCat(+b.getAttribute("data-i"), false);
+    var p = $("#svcPanel"); if (p.getBoundingClientRect().top < 0) p.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   });
   $("#svcTabs").addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight") { e.preventDefault(); selectCat(cat + 1, true); }
@@ -239,9 +244,6 @@
   (function () {
     var ua = navigator.userAgent || "", android = /Android/i.test(ua);
     if (android) $$(".js-applink").forEach(function (a) { a.href = D.appAndroid; });
-    var bar = $("#appbar"), KEY = "lb-appbar";
-    try { if (localStorage.getItem(KEY) !== "x") bar.hidden = false; } catch (e) { bar.hidden = false; }
-    $("#appbarX").addEventListener("click", function () { bar.hidden = true; try { localStorage.setItem(KEY, "x"); } catch (e) {} });
   })();
 
   /* ---------- Horario y "abierto ahora" (hora de Zúrich) ---------- */
