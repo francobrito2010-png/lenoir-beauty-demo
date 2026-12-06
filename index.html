@@ -42,10 +42,7 @@
 
 <!-- Franja superior -->
 <div class="topbar" aria-label="Info">
-  <div class="topbar__track" aria-hidden="true">
-    <span data-i18n="tb1">Rennweg 22 · Zürich Kreis 1</span><i>✦</i><span data-i18n="tb2">4,9 ★ aus 1’948 Bewertungen</span><i>✦</i><span data-i18n="tb3">Bezahlung mit TWINT, Karte oder bar</span><i>✦</i><span data-i18n="tb4">Geschenkgutscheine online</span><i>✦</i>
-    <span data-i18n="tb1">Rennweg 22 · Zürich Kreis 1</span><i>✦</i><span data-i18n="tb2">4,9 ★ aus 1’948 Bewertungen</span><i>✦</i><span data-i18n="tb3">Bezahlung mit TWINT, Karte oder bar</span><i>✦</i><span data-i18n="tb4">Geschenkgutscheine online</span><i>✦</i>
-  </div>
+  <div class="topbar__in"><span data-i18n="tb1">Rennweg 22 · Zürich Kreis 1</span><i class="topbar__more" aria-hidden="true">✦</i><span class="topbar__more" data-i18n="tb2">Treatwell Top Rated 2025</span><i class="topbar__more" aria-hidden="true">✦</i><span class="topbar__more" data-i18n="tb3">Bezahlung mit TWINT, Karte oder bar</span></div>
 </div>
 
 <header class="hdr" id="hdr">
@@ -211,15 +208,30 @@
           <a class="store js-android" href="https://play.google.com/store/apps/details?id=ch.lenoirbeauty.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg><span><small data-i18n="getOn2">Jetzt bei</small>Google Play</span></a>
         </div>
       </div>
-      <figure class="club__shots">
-        <div class="club__rail">
-          <img src="img/app-1.webp" width="620" height="1343" loading="lazy" alt="Lenoir Beauty App: Mitgliedskarte CLUB mit Punkten und Rewards" data-i18n-alt="appAlt1">
-          <img src="img/app-2.webp" width="620" height="1343" loading="lazy" alt="Lenoir Beauty App: QR-Code zeigen, um Punkte zu sammeln" data-i18n-alt="appAlt2">
-          <img src="img/app-3.webp" width="620" height="1343" loading="lazy" alt="Lenoir Beauty App: Punkte für Besuche und Challenges" data-i18n-alt="appAlt3">
-          <img src="img/app-4.webp" width="620" height="1343" loading="lazy" alt="Lenoir Beauty App: exklusive Rewards einlösen" data-i18n-alt="appAlt4">
+      <div class="phone" aria-hidden="true">
+        <div class="phone__screen">
+          <div class="phone__top"><img src="img/logo-badge.webp" alt="" width="34" height="34"><span class="phone__menu"></span></div>
+          <div class="phone__club">
+            <div class="phone__row"><span data-i18n="mkName">Ihr Name</span><span>CLUB</span></div>
+            <div class="phone__row phone__row--end">
+              <span><small data-i18n="mkSince">Mitglied seit</small><b data-i18n="mkToday">heute</b></span>
+              <span class="phone__pill"><span data-i18n="mkBenefits">Vorteile ansehen</span> →</span>
+            </div>
+          </div>
+          <div class="phone__stats">
+            <span><b>✦</b> <span data-i18n="mkPoints">Punkte</span></span>
+            <i class="phone__bar"><i></i></i>
+            <small data-i18n="mkEarn">Punkte bei jedem Besuch</small>
+          </div>
+          <div class="phone__tabs"><b>Rewards</b><span>Challenges</span></div>
+          <ul class="phone__list">
+            <li><img src="img/nails-nude.webp" alt="" width="44" height="44"><span><b>Classic Manicure</b><small>Reward</small></span></li>
+            <li><img src="img/studio-treatment-bed.webp" alt="" width="44" height="44"><span><b>Stressout Massage</b><small>Reward</small></span></li>
+            <li><span class="phone__ig">◎</span><span><b>Follow us on Instagram</b><small>Challenge</small></span></li>
+          </ul>
         </div>
-        <figcaption data-i18n="appSrc">Original-Screenshots aus dem App Store</figcaption>
-      </figure>
+        <span class="phone__note" data-i18n="mkNote">Illustration nach der App</span>
+      </div>
     </div>
   </section>
 
@@ -351,7 +363,6 @@
 </main>
 
 <footer class="ftr">
-  <div class="ftr__sky" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
   <div class="ftr__cta">
     <h2 data-i18n-html="ftrTitle">Zeit für <em>Sie.</em></h2>
     <div class="ftr__cta-r">
@@ -399,7 +410,6 @@
       </ul>
     </div>
   </div>
-  <p class="ftr__script" aria-hidden="true">Lenoir Beauty</p>
   <div class="ftr__legal">
     <span>© <span id="year">2026</span> Lenoir Beauty · UID CHE-374.972.475</span>
     <span><a href="datenschutz.html" data-i18n="privacy">Datenschutz &amp; Impressum</a> · <button type="button" class="linkbtn" id="cookieSettings" data-i18n="cookies">Cookie-Einstellungen</button></span>

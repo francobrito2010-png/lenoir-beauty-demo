@@ -3,6 +3,11 @@
 (function () {
   "use strict";
   window.I18N.es = {
+    mkEarn: "Puntos en cada visita",
+    mkBenefits: "Ver ventajas",
+    mkToday: "hoy",
+    mkSince: "Socia desde",
+    mkName: "Tu nombre",
     appAlt4: "App Lenoir Beauty: canjear recompensas exclusivas",
     appAlt3: "App Lenoir Beauty: puntos por visitas y retos",
     appAlt2: "App Lenoir Beauty: mostrar el código QR para sumar puntos",
@@ -15,10 +20,10 @@
     aboEyebrow: "Bonos · pagas por adelantado, reservas cuando quieras",
     clubEyebrow: "App Lenoir Beauty", clubTitle: "Cada visita <em>tiene premio.</em>", clubText: "Con la app gratuita de Lenoir Beauty acumulas puntos y los canjeas por descuentos o productos gratis.",
     st1t: "Muestra tu código QR", st1p: "En el estudio enseñas el QR de la app y el equipo te suma los puntos.", st2t: "Acumula puntos", st2p: "Por visitas, retos como «Follow us on Instagram» y encuestas.", st3t: "Canjea recompensas", st3p: "Cambia tus puntos por descuentos o productos gratis.",
-    getOn: "Descárgala en", getOn2: "Disponible en", mkPoints: "Tus puntos", mk1: "Visita al estudio", mk2: "Acción en redes", mk3: "Encuesta", mk4: "Canjear por", mk5: "Descuento · producto gratis", mkNote: "Ilustración",
+    getOn: "Descárgala en", getOn2: "Disponible en", mkPoints: "Puntos", mk1: "Visita al estudio", mk2: "Acción en redes", mk3: "Encuesta", mk4: "Canjear por", mk5: "Descuento · producto gratis", mkNote: "Ilustración basada en la app",
     abText: "<b>Nuevo:</b> la app de Lenoir Beauty: acumula puntos y canjea descuentos.", abBtn: "Descargar app", abClose: "Cerrar",
     showAll: "Ver los {n} looks", showLess: "Ver menos", revBy: "con",
-    tb1: "Rennweg 22 · Zúrich Distrito 1", tb2: "Treatwell Top Rated 2025 · 4,9 ★", tb3: "Pago con TWINT, tarjeta o efectivo", tb4: "Tarjetas regalo online",
+    tb1: "Rennweg 22 · Zúrich Distrito 1", tb2: "Treatwell Top Rated 2025", tb3: "Pago con TWINT, tarjeta o efectivo", tb4: "Tarjetas regalo online",
     nav1: "Tratamientos", nav2: "Estudio", nav3: "Nosotras", nav4: "Opiniones", nav5: "Contacto", nav6: "Signature", nav7: "Tienda y tarjetas regalo",
     book: "Reservar cita", prices: "Precios", igBtn: "Más en Instagram",
     nav8: "Catálogo", looksEyebrow: "Catálogo de belleza", looksTitle: "Tu look, <em>listo para reservar.</em>",
