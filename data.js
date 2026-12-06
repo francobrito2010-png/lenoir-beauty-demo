@@ -160,21 +160,31 @@ window.LB = {
     ["studio-flowers", "Blumen und Licht", "Flowers and light"]
   ],
 
-  /* Nail Looks por color (fotos reales de su trabajo). Se amplía con las fotos de su Instagram.
-     from = precio mínimo del servicio base en Salonkee (Manicure Classic 94 · Neuset 180) */
-  colors: [
-    { id: "nude", de: "Nude", en: "Nude" },
-    { id: "french", de: "French", en: "French" },
-    { id: "pastel", de: "Pastell", en: "Pastel" },
-    { id: "red", de: "Rot", en: "Red" },
-    { id: "chrome", de: "Chrome & Glitzer", en: "Chrome & glitter" },
-    { id: "dark", de: "Dunkel", en: "Dark" },
-    { id: "art", de: "Nail Art", en: "Nail art" }
-  ],
+  /* Lookbook: trabajos y espacios reales por servicio (fotos de su web lenoirbeauty.ch).
+     cat = id de services · from = precio "ab" en Salonkee del servicio indicado · alt = qué se ve de verdad. */
+  lookCats: ["nails", "makeup", "brows", "face", "pedi", "body"],
   looks: [
-    { img: "nails-nude", col: "nude", de: "Milky Nude", en: "Milky Nude", shape_de: "Mandel", shape_en: "Almond", svc_de: "Maniküre", svc_en: "Manicure", from: 94 },
-    { img: "nails-french", col: "french", de: "Soft French", en: "Soft French", shape_de: "Mandel", shape_en: "Almond", svc_de: "Maniküre", svc_en: "Manicure", from: 94 },
-    { img: "nails-dark-almond", col: "dark", de: "Dark Gloss", en: "Dark Gloss", shape_de: "Mandel", shape_en: "Almond", svc_de: "Maniküre", svc_en: "Manicure", from: 94 }
+    { img: "nails-nude", cat: "nails", de: "Milky Nude", en: "Milky Nude", svc_de: "Manicure Classic", svc_en: "Manicure Classic", from: 94 },
+    { img: "nails-french", cat: "nails", de: "Soft French", en: "Soft French", svc_de: "Manicure Classic", svc_en: "Manicure Classic", from: 94 },
+    { img: "nails-dark-almond", cat: "nails", de: "Dark Gloss", en: "Dark Gloss", svc_de: "Manicure Classic", svc_en: "Manicure Classic", from: 94 },
+    { img: "makeup-blue-portrait", cat: "makeup", de: "Powder Blue", en: "Powder Blue", svc_de: "Make-up", svc_en: "Make-up", from: 100,
+      alt_de: "Editorial Make-up in Pastellblau", alt_en: "Editorial make-up in powder blue" },
+    { img: "makeup-eye", cat: "makeup", de: "Blue Wing", en: "Blue Wing", svc_de: "Special Make-up", svc_en: "Special make-up", from: 140,
+      alt_de: "Augen-Make-up in Blau, Nahaufnahme", alt_en: "Blue eye make-up, close-up" },
+    { img: "lash-lift", cat: "brows", de: "Korean Lash Lift", en: "Korean Lash Lift", svc_de: "Wimpernlifting", svc_en: "Lash lift", from: 200,
+      alt_de: "Wimpernlifting Nahaufnahme", alt_en: "Lash lift close-up" },
+    { img: "lashes-natural", cat: "brows", de: "Natural Lashes", en: "Natural Lashes", svc_de: "Brauen & Wimpern", svc_en: "Brows & lashes", from: 25,
+      alt_de: "Wimpern Nahaufnahme", alt_en: "Lashes close-up" },
+    { img: "brows-eye", cat: "brows", de: "Soft Brows", en: "Soft Brows", svc_de: "Brauen & Wimpern", svc_en: "Brows & lashes", from: 25,
+      alt_de: "Augenbraue und Auge Nahaufnahme", alt_en: "Brow and eye close-up" },
+    { img: "studio-facial-room", cat: "face", de: "Hydrafacial™", en: "Hydrafacial™", svc_de: "Hydrafacial™ Deluxe · 90 Min.", svc_en: "Hydrafacial™ Deluxe · 90 min", from: 200,
+      alt_de: "Behandlungsraum mit Hydrafacial™-Gerät", alt_en: "Treatment room with Hydrafacial™ device" },
+    { img: "products-skincare", cat: "face", de: "Korean Glass Glow", en: "Korean Glass Glow", svc_de: "Facial · 60 Min.", svc_en: "Facial · 60 min", from: 200,
+      alt_de: "Pflegeprodukte auf Marmor", alt_en: "Skincare products on marble" },
+    { img: "pedicure-bowl", cat: "pedi", de: "Pedicure Deluxe", en: "Pedicure Deluxe", svc_de: "Bad · Peeling · Massage", svc_en: "Bath · scrub · massage", from: 104,
+      alt_de: "Pediküre-Lounge mit Marmorschale", alt_en: "Pedicure lounge with marble bowl" },
+    { img: "studio-treatment-bed", cat: "body", de: "Massage & LPG", en: "Massage & LPG", svc_de: "Massage & Body", svc_en: "Massage & body", from: 75,
+      alt_de: "Behandlungsliege im Studio", alt_en: "Treatment bed in the studio" }
   ],
 
   /* Fotos del estudio que acompañan las opiniones (no son de las clientas citadas) */

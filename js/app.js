@@ -24,6 +24,7 @@
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     $$("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    $$("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
     $$("[data-i18n-alt]").forEach(function (el) { el.alt = t(el.getAttribute("data-i18n-alt")); });
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     $$(".js-book").forEach(function (a) { a.href = D.booking[lang]; });
@@ -111,16 +112,22 @@
     $("#lbPrev").hidden = $("#lbNext").hidden = lbList.length < 2;
   }
   function openLb(i, list) {
-    lbList = list || galItems(); lastFocus = document.activeElement; showLb(i); $("#lb").hidden = false; document.body.classList.add("no-scroll"); $("#lbClose").focus(); }
-  function closeLb() { $("#lb").hidden = true; document.body.classList.remove("no-scroll"); if (lastFocus) lastFocus.focus(); }
+    lbList = list || galItems(); lastFocus = document.activeElement; showLb(i); $("#lb").hidden = false; document.body.classList.add("no-scroll"); $("#lbClose").focus();
+    try { history.pushState({ lb: 1 }, ""); } catch (e) {} }
+  function closeLb(fromBack) {
+    if ($("#lb").hidden) return;
+    $("#lb").hidden = true; document.body.classList.remove("no-scroll"); if (lastFocus) lastFocus.focus({ preventScroll: true });
+    if (fromBack !== true && history.state && history.state.lb) history.back();
+  }
+  window.addEventListener("popstate", function () { closeLb(true); });
   $("#gallery").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-i]"); if (!b || dragMoved) return;
     openLb(+b.getAttribute("data-i"), galItems());
   });
-  $("#lbClose").addEventListener("click", closeLb);
+  $("#lbClose").addEventListener("click", function () { closeLb(); });
   $("#lbPrev").addEventListener("click", function () { showLb(gi - 1); });
   $("#lbNext").addEventListener("click", function () { showLb(gi + 1); });
-  $("#lb").addEventListener("click", function (e) { if (e.target === e.currentTarget) closeLb(); });
+  $("#lb").addEventListener("click", function (e) { if (!e.target.closest("img, .lb__nav, .lb__close")) closeLb(); });
   var tx = null;
   $("#lb").addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
   $("#lb").addEventListener("touchend", function (e) {
@@ -143,24 +150,26 @@
     });
   })();
 
-  /* ---------- Nail Looks: catálogo por color (ref. Chillhouse) ---------- */
+  /* ---------- Lookbook: catálogo por servicio (ref. Chillhouse) ---------- */
   var col = "all";
-  var colName = function (id) { var c = D.colors.filter(function (x) { return x.id === id; })[0]; return c ? c[lang] : ""; };
-  var shownLooks = function () { return D.looks.filter(function (l) { return col === "all" || l.col === col; }); };
+  var catName = function (id) { var s = D.services.filter(function (x) { return x.id === id; })[0]; return s ? s[lang] : ""; };
+  var shownLooks = function () { return D.looks.filter(function (l) { return col === "all" || l.cat === col; }); };
+  var altOf = function (l) { return l["alt_" + lang] || l[lang]; };
+  var chip = function (id, label, img, n) {
+    return '<button type="button" class="swatch" data-col="' + id + '" aria-pressed="' + (col === id) + '"><img src="img/' + img + '.webp" alt="" width="30" height="30" loading="lazy" draggable="false">' + esc(label) + ' <small>' + n + '</small></button>';
+  };
   function renderLooks() {
-    var used = D.colors.filter(function (c) { return D.looks.some(function (l) { return l.col === c.id; }); });
-    $("#swatches").innerHTML = '<button type="button" class="swatch" data-col="all" aria-pressed="' + (col === "all") + '"><i class="sw-all"></i>' + t("allColors") + ' <small>' + D.looks.length + '</small></button>' +
-      used.map(function (c) {
-        var n = D.looks.filter(function (l) { return l.col === c.id; }).length;
-        return '<button type="button" class="swatch" data-col="' + c.id + '" aria-pressed="' + (col === c.id) + '"><i class="sw-' + c.id + '"></i>' + esc(c[lang]) + ' <small>' + n + '</small></button>';
-      }).join("");
-    var list = shownLooks();
-    $("#looksGrid").innerHTML = list.map(function (l, i) {
+    var cats = D.lookCats.filter(function (c) { return D.looks.some(function (l) { return l.cat === c; }); });
+    $("#swatches").innerHTML = chip("all", t("allColors"), "logo-badge", D.looks.length) + cats.map(function (c) {
+      var mine = D.looks.filter(function (l) { return l.cat === c; });
+      return chip(c, catName(c), mine[0].img, mine.length);
+    }).join("");
+    $("#looksGrid").innerHTML = shownLooks().map(function (l, i) {
       var name = l[lang];
       return '<article class="look"><button type="button" class="look__img" data-i="' + i + '" aria-label="' + esc(name) + '">' +
-        '<img src="img/' + l.img + '.webp" alt="' + esc(name) + '" loading="lazy" width="600" height="600" draggable="false">' +
-        '<span class="look__tag"><i class="sw-' + l.col + '"></i>' + esc(colName(l.col)) + '</span></button>' +
-        '<div class="look__body"><h3>' + esc(name) + '</h3><p>' + esc(l["shape_" + lang]) + ' · ' + esc(l["svc_" + lang]) + '</p>' +
+        '<img src="img/' + l.img + '.webp" alt="' + esc(altOf(l)) + '" loading="lazy" width="600" height="750" draggable="false">' +
+        '<span class="look__tag">' + esc(catName(l.cat)) + '</span></button>' +
+        '<div class="look__body"><h3>' + esc(name) + '</h3><p>' + esc(l["svc_" + lang]) + '</p>' +
         '<div class="look__row"><b>' + t("from") + ' ' + chf(l.from) + '</b><a href="' + D.booking[lang] + '"' + EXT + '>' + t("bookLook") + '</a></div></div></article>';
     }).join("") || '<p class="looks__empty">–</p>';
     if (window.__dLooks) window.__dLooks();
@@ -172,7 +181,7 @@
   });
   $("#looksGrid").addEventListener("click", function (e) {
     var b = e.target.closest(".look__img"); if (!b) return;
-    openLb(+b.getAttribute("data-i"), shownLooks().map(function (l) { return { img: l.img, cap: l[lang] + " · " + colName(l.col) }; }));
+    openLb(+b.getAttribute("data-i"), shownLooks().map(function (l) { return { img: l.img, cap: l[lang] + " · " + catName(l.cat) }; }));
   });
 
   /* ---------- Kundinnen-Liebe (ref. Chillhouse) ---------- */
@@ -292,7 +301,7 @@
     document.body.classList.toggle("no-scroll", open);
   }
   burger.addEventListener("click", function () { setDrawer(drawer.hidden); });
-  drawer.addEventListener("click", function (e) { if (e.target.closest("a")) setDrawer(false); });
+  drawer.addEventListener("click", function (e) { if (e.target.closest("a") || e.target === drawer) setDrawer(false); });
   document.addEventListener("keydown", function (e) {
     if (!$("#lb").hidden) {
       if (e.key === "Escape") closeLb();
