@@ -1,7 +1,7 @@
 /* Paleta: Coral Reef (elegida por Franco, dic. 2026) */
 /* =====================================================================
    LENOIR BEAUTY — v2 "Crème" · claro, etéreo y editorial
-   Diseño: Franco Brito. Paleta: blush del logo + crema, salvia (el olivo
+   Diseño: Franco Antonio. Paleta: blush del logo + crema, salvia (el olivo
    del estudio), lila (su neón) y cacao para el texto.
    Referencias: Chillhouse (catálogo por color, opiniones con fotos, pie)
    y Townhouse (barra fija con "Book now").
@@ -719,7 +719,7 @@ img { -webkit-user-drag: none; }
 @keyframes fadeOut { to { opacity: 0; } }
 @keyframes cardOut { to { opacity: 0; transform: translateY(24px) scale(.98); } }
 .svc__panel > * { animation: fadeIn .45s var(--ease); }
-@media print { body { display: none !important; } html::after { content: "© Lenoir Beauty · Demo Franco Brito – Alle Rechte vorbehalten."; } }
+@media print { body { display: none !important; } html::after { content: "© Lenoir Beauty · Demo Franco Antonio – Alle Rechte vorbehalten."; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

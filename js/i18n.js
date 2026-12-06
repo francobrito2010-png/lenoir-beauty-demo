@@ -69,7 +69,7 @@ window.I18N = {
     openNow: "Jetzt geöffnet · bis", closedNow: "Jetzt geschlossen", opensAt: "öffnet", closed: "Geschlossen", today: "heute",
     days: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
     prev: "Vorherige Bewertung", next: "Nächste Bewertung", menuOpen: "Menü öffnen", menuClose: "Menü schliessen",
-    copyMsg: "Dieser Inhalt ist geschützt – Demo von Franco Brito.",
+    copyMsg: "Dieser Inhalt ist geschützt – Demo von Franco Antonio.",
     rights: "Alle Rechte vorbehalten. Kopieren und KI-Training untersagt."
   },
   en: {
@@ -145,7 +145,7 @@ window.I18N = {
     openNow: "Open now · until", closedNow: "Closed now", opensAt: "opens", closed: "Closed", today: "today",
     days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     prev: "Previous review", next: "Next review", menuOpen: "Open menu", menuClose: "Close menu",
-    copyMsg: "This content is protected – demo by Franco Brito.",
+    copyMsg: "This content is protected – demo by Franco Antonio.",
     rights: "All rights reserved. Copying and AI training prohibited."
   }
 };

@@ -1,6 +1,6 @@
 /* =====================================================================
    LENOIR BEAUTY — lógica de la web (vanilla, sin dependencias)
-   Diseño y desarrollo: Franco Brito (demo)
+   Diseño y desarrollo: Franco Antonio (demo)
    ===================================================================== */
 (function () {
   "use strict";
@@ -424,7 +424,7 @@
       e.preventDefault(); if (e.clipboardData) e.clipboardData.setData("text/plain", t("copyMsg"));
     });
   });
-  try { console.log("%c© Lenoir Beauty · Design & Code: Franco Brito", "font:600 14px serif;color:#b5655a", "\nAlle Rechte vorbehalten. Kopieren, Scraping und KI-Training sind untersagt."); } catch (e) {}
+  try { console.log("%c© Lenoir Beauty · Design & Code: Franco Antonio", "font:600 14px serif;color:#b5655a", "\nAlle Rechte vorbehalten. Kopieren, Scraping und KI-Training sind untersagt."); } catch (e) {}
 
   /* ---------- Arranque ---------- */
   document.addEventListener("keydown", function (e) {

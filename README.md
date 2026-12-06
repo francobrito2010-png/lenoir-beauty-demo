@@ -1,6 +1,6 @@
 # Lenoir Beauty — web demo (DE / EN)
 
-Muestra privada hecha por **Franco Brito** para Lenoir Beauty, Rennweg 22, 8001 Zürich.
+Muestra privada hecha por **Franco Antonio** para Lenoir Beauty, Rennweg 22, 8001 Zürich.
 Web estática (HTML + CSS + JS vanilla, sin dependencias). Fuentes alojadas en el propio servidor (RGPD/revDSG).
 
 ## Qué es real y de dónde sale

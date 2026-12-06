@@ -75,7 +75,7 @@
     openNow: "Abierto ahora · hasta las", closedNow: "Cerrado ahora", opensAt: "abre", closed: "Cerrado", today: "hoy",
     days: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
     prev: "Opinión anterior", next: "Opinión siguiente", menuOpen: "Abrir menú", menuClose: "Cerrar menú",
-    copyMsg: "Este contenido está protegido: demo de Franco Brito.",
+    copyMsg: "Este contenido está protegido: demo de Franco Antonio.",
     rights: "Todos los derechos reservados. Prohibida la copia y el entrenamiento de IA."
   };
 

@@ -1,4 +1,4 @@
-# Demo privada (Franco Brito). Al lanzar la web real, sustituir por "Allow: /" y sitemap.
+# Demo privada (Franco Antonio). Al lanzar la web real, sustituir por "Allow: /" y sitemap.
 User-agent: *
 Disallow: /
 
