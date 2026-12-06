@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lenoir Beauty — Nail Art, Hydrafacial™ &amp; Beauty in Zürich</title>
 <meta name="description" content="Premium Beauty Studio am Rennweg 22, Zürich: Nail Art, Hydrafacial™, Korean Glass Glow, Brows &amp; Lashes und Make-up. 4,9 ★ aus 1’948 Bewertungen.">
-<meta name="theme-color" content="#0d0b0a">
+<meta name="theme-color" content="#fbf7f2">
 <meta name="author" content="Design &amp; Entwicklung: Franco Brito (Demo)">
 <!-- DEMO: muestra privada. Al lanzar de verdad, quitar noindex y robots.txt -->
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
@@ -51,6 +51,7 @@
 <header class="hdr" id="hdr">
   <nav class="hdr__nav" aria-label="Hauptmenü">
     <a href="#behandlungen" data-i18n="nav1">Behandlungen</a>
+    <a href="#farben" data-i18n="nav8">Nail Looks</a>
     <a href="#studio" data-i18n="nav2">Studio</a>
     <a href="#eleonora" data-i18n="nav3">Über uns</a>
     <a href="#kontakt" data-i18n="nav5">Kontakt</a>
@@ -66,7 +67,7 @@
       <button type="button" data-lang="de" aria-pressed="true">DE</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <a class="btn btn--blush hdr__book js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
+    <a class="btn btn--ink hdr__book js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
   </div>
 </header>
 
@@ -74,6 +75,7 @@
   <nav aria-label="Menü">
     <a href="#behandlungen" data-i18n="nav1">Behandlungen</a>
     <a href="#signature" data-i18n="nav6">Signature</a>
+    <a href="#farben" data-i18n="nav8">Nail Looks</a>
     <a href="#studio" data-i18n="nav2">Studio</a>
     <a href="#eleonora" data-i18n="nav3">Über uns</a>
     <a href="#bewertungen" data-i18n="nav4">Bewertungen</a>
@@ -101,7 +103,7 @@
       </h1>
       <p class="hero__lead reveal" data-i18n="heroLead">Nail Art, Hydrafacial™, Glow Facials, Brows &amp; Lashes und Make-up – im Herzen von Zürich, zwei Minuten vom Paradeplatz.</p>
       <div class="hero__ctas reveal">
-        <a class="btn btn--blush js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
+        <a class="btn btn--ink js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
         <a class="btn btn--ghost" href="#behandlungen" data-i18n="heroCta2">Behandlungen &amp; Preise</a>
       </div>
       <p class="hero__status reveal js-status"></p>
@@ -129,9 +131,11 @@
 
   <!-- CONFIANZA -->
   <section class="trust" id="vertrauen" aria-label="Bewertungen und Fakten">
+   <div class="trust__in">
     <ul class="trust__list" id="ratings"></ul>
     <div class="trust__fact"><strong>2019</strong><span data-i18n="fact1">erstes Studio in Zürich</span></div>
     <div class="trust__fact"><strong>TWINT</strong><span data-i18n="fact2">Karte oder bar</span></div>
+   </div>
   </section>
 
   <!-- SIGNATURE -->
@@ -143,6 +147,21 @@
     <div class="sig__grid" id="sigGrid"></div>
     <div class="dots" id="sigDots" aria-hidden="true"></div>
     <p class="swipe-hint"><span data-i18n="swipe">Wischen oder ziehen</span> <span aria-hidden="true">→</span></p>
+  </section>
+
+  <!-- NAIL LOOKS: catálogo por color (ref. Chillhouse "Shop by color") -->
+  <section class="looks" id="farben">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-i18n="looksEyebrow">Nail Looks</p>
+        <h2 class="sec-title" data-i18n-html="looksTitle">Finden Sie Ihre <em>Farbe.</em></h2>
+      </div>
+      <p class="sec-note" data-i18n="looksNote">Echte Arbeiten aus unserem Studio. Farbe wählen, Look ansehen und direkt buchen.</p>
+    </header>
+    <div class="swatches" id="swatches" role="group" aria-label="Farben"></div>
+    <div class="looks__grid" id="looksGrid"></div>
+    <div class="dots" id="looksDots" aria-hidden="true"></div>
+    <div class="looks__foot"><a class="btn btn--line" href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener" data-i18n="looksMore">Mehr Looks auf Instagram</a></div>
   </section>
 
   <!-- SERVICIOS -->
@@ -186,6 +205,7 @@
 
   <!-- ELEONORA -->
   <section class="founder" id="eleonora">
+   <div class="founder__in">
     <figure class="founder__img">
       <img src="img/eleonora.webp" width="1000" height="1778" alt="Eleonora Berlingieri, Gründerin von Lenoir Beauty" data-i18n-alt="founderAlt" loading="lazy">
     </figure>
@@ -201,21 +221,19 @@
       </ol>
       <p class="founder__sign" aria-hidden="true">Eleonora</p>
     </div>
+   </div>
   </section>
 
-  <!-- OPINIONES -->
-  <section class="rev" id="bewertungen">
-    <header class="sec-head">
+  <!-- KUNDINNEN-LIEBE (ref. Chillhouse "Words from our favorite humans") -->
+  <section class="love" id="bewertungen">
+    <header class="sec-head sec-head--center">
       <p class="eyebrow" data-i18n="revEyebrow">Bewertungen</p>
-      <h2 class="sec-title" data-i18n="revTitle">Was unsere Kundinnen sagen</h2>
+      <h2 class="sec-title" data-i18n-html="loveTitle">Worte unserer <em>Lieblingskundinnen</em></h2>
     </header>
-    <div class="rev__stage">
-      <button class="rev__nav" id="revPrev" aria-label="Vorherige Bewertung">←</button>
-      <figure class="rev__quote" id="revQuote" aria-live="polite"></figure>
-      <button class="rev__nav" id="revNext" aria-label="Nächste Bewertung">→</button>
-    </div>
-    <div class="rev__dots" id="revDots"></div>
-    <p class="rev__note" data-i18n="revNote">Verifizierte Bewertungen, unverändert übernommen von Treatwell und Salonkee.</p>
+    <div class="love__score" id="loveScore"></div>
+    <div class="love__wall" id="loveWall" tabindex="0" aria-label="Bewertungen"></div>
+    <div class="dots" id="loveDots" aria-hidden="true"></div>
+    <p class="love__note" data-i18n="revNote">Verifizierte Bewertungen, unverändert übernommen von Treatwell und Salonkee.</p>
   </section>
 
   <!-- PRODUCTOS -->
@@ -244,7 +262,7 @@
         <a class="btn btn--blush" href="https://salonkee.ch/salon/lenoir-beauty/gift-card" target="_blank" rel="noopener" data-i18n="g1b">Gutschein kaufen</a>
       </article>
       <div id="abos" class="gift__abos"></div>
-      <article class="gcard">
+      <article class="gcard gcard--app">
         <h3 data-i18n="g3t">Lenoir Beauty App</h3>
         <p data-i18n="g3p">Unser Treueprogramm für Stammkundinnen – jetzt im App Store.</p>
         <a class="btn btn--line" href="https://apps.apple.com/us/app/lenoir-beauty/id6757949841" target="_blank" rel="noopener" data-i18n="g3b">Im App Store ansehen</a>
@@ -254,6 +272,7 @@
 
   <!-- CONTACTO -->
   <section class="visit" id="kontakt">
+   <div class="visit__in">
     <div class="visit__info">
       <p class="eyebrow" data-i18n="visitEyebrow">Besuchen Sie uns</p>
       <h2 class="sec-title">Rennweg 22<br><em>8001 Zürich</em></h2>
@@ -264,42 +283,71 @@
         <li><a href="mailto:info@lenoirbeauty.ch">info@lenoirbeauty.ch</a></li>
         <li><a href="https://www.google.com/maps/place/Lenoir+Beauty/@47.3729379,8.5397991,17z/data=!3m1!4b1!4m6!3m5!1s0x479aa15ce603e2a1:0x72f3d84de2e38488!8m2!3d47.3729379!4d8.5397991!16s%2Fg%2F11fsrxx691" target="_blank" rel="noopener" data-i18n="route">Route planen</a></li>
       </ul>
-      <a class="btn btn--blush js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
+      <a class="btn btn--ink js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
     </div>
     <div class="visit__map" id="map">
-      <img src="img/neon-sign.webp" width="1800" height="1192" alt="" loading="lazy" class="visit__mapbg">
+      <img src="img/studio-overview.webp" width="1400" height="2114" alt="" loading="lazy" class="visit__mapbg">
       <div class="visit__consent">
         <p data-i18n="mapText">Die Karte wird von Google Maps geladen. Dabei werden Daten an Google übertragen.</p>
         <button class="btn btn--line" id="loadMap" type="button" data-i18n="mapBtn">Karte anzeigen</button>
       </div>
     </div>
+   </div>
   </section>
 </main>
 
 <footer class="ftr">
   <div class="ftr__sky" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
-  <div class="ftr__top">
-    <div>
-      <img src="img/logo-badge.webp" width="120" height="120" alt="Logo Lenoir Beauty &amp; Make Up" loading="lazy" class="ftr__badge">
-    </div>
-    <nav aria-label="Footer">
-      <a href="#behandlungen" data-i18n="nav1">Behandlungen</a>
-      <a href="#studio" data-i18n="nav2">Studio</a>
-      <a href="#eleonora" data-i18n="nav3">Über uns</a>
-      <a href="#geschenk" data-i18n="nav7">Gutscheine &amp; Abos</a>
-      <a href="#kontakt" data-i18n="nav5">Kontakt</a>
-    </nav>
-    <div class="ftr__social">
-      <a href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@lenoirbeautyandmakeup" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.facebook.com/lenoirbeautyandmakeup" target="_blank" rel="noopener">Facebook</a>
+  <div class="ftr__cta">
+    <h2 data-i18n-html="ftrTitle">Zeit für <em>Sie.</em></h2>
+    <div class="ftr__cta-r">
+      <p data-i18n="ftrText">Termin online in einer Minute buchen – oder einen Gutschein verschenken.</p>
+      <div class="ftr__btns">
+        <a class="btn btn--ink js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
+        <a class="btn btn--line" href="https://salonkee.ch/salon/lenoir-beauty/gift-card" target="_blank" rel="noopener" data-i18n="g1b">Gutschein kaufen</a>
+      </div>
     </div>
   </div>
-  <p class="ftr__status js-status"></p>
-  <p class="ftr__word" aria-hidden="true">Lenoir</p>
+  <div class="ftr__cols">
+    <div class="ftr__col">
+      <div class="ftr__brand">
+        <img src="img/logo-badge.webp" width="120" height="120" alt="Logo Lenoir Beauty &amp; Make Up" loading="lazy" class="ftr__badge">
+        <p>Lenoir Beauty<br>Rennweg 22, 8001 Zürich</p>
+      </div>
+      <p class="ftr__status js-status"></p>
+    </div>
+    <div class="ftr__col">
+      <h3 data-i18n="ftrDiscover">Entdecken</h3>
+      <ul>
+        <li><a href="#behandlungen" data-i18n="nav1">Behandlungen</a></li>
+        <li><a href="#farben" data-i18n="nav8">Nail Looks</a></li>
+        <li><a href="#studio" data-i18n="nav2">Studio</a></li>
+        <li><a href="#eleonora" data-i18n="nav3">Über uns</a></li>
+        <li><a href="#geschenk" data-i18n="nav7">Gutscheine &amp; Abos</a></li>
+      </ul>
+    </div>
+    <div class="ftr__col">
+      <h3 data-i18n="nav5">Kontakt</h3>
+      <ul>
+        <li><a href="tel:+41765629175">+41 76 562 91 75</a></li>
+        <li><a href="mailto:info@lenoirbeauty.ch">info@lenoirbeauty.ch</a></li>
+        <li><a href="https://www.google.com/maps/place/Lenoir+Beauty/@47.3729379,8.5397991,17z/data=!3m1!4b1!4m6!3m5!1s0x479aa15ce603e2a1:0x72f3d84de2e38488!8m2!3d47.3729379!4d8.5397991!16s%2Fg%2F11fsrxx691" target="_blank" rel="noopener" data-i18n="route">Route planen</a></li>
+        <li data-i18n="tb3">Bezahlung mit TWINT, Karte oder bar</li>
+      </ul>
+    </div>
+    <div class="ftr__col">
+      <h3 data-i18n="ftrFollow">Folgen</h3>
+      <ul>
+        <li><a href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@lenoirbeautyandmakeup" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.facebook.com/lenoirbeautyandmakeup" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://apps.apple.com/us/app/lenoir-beauty/id6757949841" target="_blank" rel="noopener" data-i18n="g3t">Lenoir Beauty App</a></li>
+      </ul>
+    </div>
+  </div>
   <p class="ftr__script" aria-hidden="true">Lenoir Beauty</p>
   <div class="ftr__legal">
-    <span>© <span id="year">2026</span> Lenoir Beauty · Rennweg 22, 8001 Zürich · UID CHE-374.972.475</span>
+    <span>© <span id="year">2026</span> Lenoir Beauty · UID CHE-374.972.475</span>
     <span><a href="datenschutz.html" data-i18n="privacy">Datenschutz &amp; Impressum</a> · <button type="button" class="linkbtn" id="cookieSettings" data-i18n="cookies">Cookie-Einstellungen</button></span>
     <span class="ftr__credit">Demo · Design &amp; Entwicklung <strong>Franco Brito</strong></span>
   </div>

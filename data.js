@@ -158,5 +158,30 @@ window.LB = {
     ["studio-olive", "Details", "Details"],
     ["studio-chairs", "Nail Bar", "Nail bar"],
     ["studio-flowers", "Blumen und Licht", "Flowers and light"]
+  ],
+
+  /* Nail Looks por color (fotos reales de su trabajo). Se amplía con las fotos de su Instagram.
+     from = precio mínimo del servicio base en Salonkee (Manicure Classic 94 · Neuset 180) */
+  colors: [
+    { id: "nude", de: "Nude", en: "Nude" },
+    { id: "french", de: "French", en: "French" },
+    { id: "pastel", de: "Pastell", en: "Pastel" },
+    { id: "red", de: "Rot", en: "Red" },
+    { id: "chrome", de: "Chrome & Glitzer", en: "Chrome & glitter" },
+    { id: "dark", de: "Dunkel", en: "Dark" },
+    { id: "art", de: "Nail Art", en: "Nail art" }
+  ],
+  looks: [
+    { img: "nails-nude", col: "nude", de: "Milky Nude", en: "Milky Nude", shape_de: "Mandel", shape_en: "Almond", svc_de: "Maniküre", svc_en: "Manicure", from: 94 },
+    { img: "nails-french", col: "french", de: "Soft French", en: "Soft French", shape_de: "Mandel", shape_en: "Almond", svc_de: "Maniküre", svc_en: "Manicure", from: 94 },
+    { img: "nails-dark-almond", col: "dark", de: "Dark Gloss", en: "Dark Gloss", shape_de: "Mandel", shape_en: "Almond", svc_de: "Maniküre", svc_en: "Manicure", from: 94 }
+  ],
+
+  /* Fotos del estudio que acompañan las opiniones (no son de las clientas citadas) */
+  lovePhotos: [
+    ["nails-nude", "Nude-Maniküre bei Lenoir Beauty", "Nude manicure at Lenoir Beauty"],
+    ["studio-reception", "Empfang im Studio", "Studio reception"],
+    ["pedicure-bowl", "Pediküre-Lounge", "Pedicure lounge"],
+    ["studio-sofa", "Lounge im Studio", "Studio lounge"]
   ]
 };

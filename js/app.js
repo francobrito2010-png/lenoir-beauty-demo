@@ -23,13 +23,12 @@
   function applyLang() {
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
     $$("[data-i18n-alt]").forEach(function (el) { el.alt = t(el.getAttribute("data-i18n-alt")); });
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     $$(".js-book").forEach(function (a) { a.href = D.booking[lang]; });
-    $("#revPrev").setAttribute("aria-label", t("prev"));
-    $("#revNext").setAttribute("aria-label", t("next"));
     $("#burger").setAttribute("aria-label", $("#drawer").hidden ? t("menuOpen") : t("menuClose"));
-    renderRatings(); renderSignature(); renderTabs(); renderPanel(); renderGallery(); renderReview(); renderAbos(); renderHours();
+    renderRatings(); renderSignature(); renderTabs(); renderPanel(); renderGallery(); renderLooks(); renderLove(); renderAbos(); renderHours();
   }
   $$(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -97,7 +96,8 @@
   });
 
   /* ---------- Galería + lightbox ---------- */
-  var gi = 0, lastFocus = null, dragMoved = false;
+  var gi = 0, lastFocus = null, dragMoved = false, lbList = [];
+  var galItems = function () { return D.gallery.map(function (g) { return { img: g[0], cap: lang === "de" ? g[1] : g[2] }; }); };
   function renderGallery() {
     $("#gallery").innerHTML = D.gallery.map(function (g, i) {
       var cap = lang === "de" ? g[1] : g[2];
@@ -105,15 +105,17 @@
     }).join("");
   }
   function showLb(i) {
-    gi = (i + D.gallery.length) % D.gallery.length;
-    var g = D.gallery[gi], cap = lang === "de" ? g[1] : g[2];
-    $("#lbImg").src = "img/" + g[0] + ".webp"; $("#lbImg").alt = cap; $("#lbCap").textContent = cap;
+    gi = (i + lbList.length) % lbList.length;
+    var g = lbList[gi];
+    $("#lbImg").src = "img/" + g.img + ".webp"; $("#lbImg").alt = g.cap; $("#lbCap").textContent = g.cap;
+    $("#lbPrev").hidden = $("#lbNext").hidden = lbList.length < 2;
   }
-  function openLb(i) { lastFocus = document.activeElement; showLb(i); $("#lb").hidden = false; document.body.classList.add("no-scroll"); $("#lbClose").focus(); }
+  function openLb(i, list) {
+    lbList = list || galItems(); lastFocus = document.activeElement; showLb(i); $("#lb").hidden = false; document.body.classList.add("no-scroll"); $("#lbClose").focus(); }
   function closeLb() { $("#lb").hidden = true; document.body.classList.remove("no-scroll"); if (lastFocus) lastFocus.focus(); }
   $("#gallery").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-i]"); if (!b || dragMoved) return;
-    openLb(+b.getAttribute("data-i"));
+    openLb(+b.getAttribute("data-i"), galItems());
   });
   $("#lbClose").addEventListener("click", closeLb);
   $("#lbPrev").addEventListener("click", function () { showLb(gi - 1); });
@@ -141,36 +143,53 @@
     });
   })();
 
-  /* ---------- Opiniones ---------- */
-  var ri = 0, rTimer = null;
-  function renderReview() {
-    var r = D.reviews[ri], q = $("#revQuote");
-    q.innerHTML = '<blockquote>' + (lang === "de" ? "«" : "“") + esc(r.text) + (lang === "de" ? "»" : "”") + '</blockquote>' +
-      '<figcaption><span class="stars" aria-hidden="true">★★★★★</span> <b>' + esc(r.who) + '</b> · ' + esc(r.src) + '</figcaption>';
-    q.classList.remove("rev__quote"); void q.offsetWidth; q.classList.add("rev__quote");
-    $("#revDots").innerHTML = D.reviews.map(function (x, i) {
-      return '<button type="button" data-i="' + i + '" aria-label="' + esc(x.who + ' · ' + x.src) + '"' + (i === ri ? ' aria-current="true"' : '') + '></button>';
+  /* ---------- Nail Looks: catálogo por color (ref. Chillhouse) ---------- */
+  var col = "all";
+  var colName = function (id) { var c = D.colors.filter(function (x) { return x.id === id; })[0]; return c ? c[lang] : ""; };
+  var shownLooks = function () { return D.looks.filter(function (l) { return col === "all" || l.col === col; }); };
+  function renderLooks() {
+    var used = D.colors.filter(function (c) { return D.looks.some(function (l) { return l.col === c.id; }); });
+    $("#swatches").innerHTML = '<button type="button" class="swatch" data-col="all" aria-pressed="' + (col === "all") + '"><i class="sw-all"></i>' + t("allColors") + ' <small>' + D.looks.length + '</small></button>' +
+      used.map(function (c) {
+        var n = D.looks.filter(function (l) { return l.col === c.id; }).length;
+        return '<button type="button" class="swatch" data-col="' + c.id + '" aria-pressed="' + (col === c.id) + '"><i class="sw-' + c.id + '"></i>' + esc(c[lang]) + ' <small>' + n + '</small></button>';
+      }).join("");
+    var list = shownLooks();
+    $("#looksGrid").innerHTML = list.map(function (l, i) {
+      var name = l[lang];
+      return '<article class="look"><button type="button" class="look__img" data-i="' + i + '" aria-label="' + esc(name) + '">' +
+        '<img src="img/' + l.img + '.webp" alt="' + esc(name) + '" loading="lazy" width="600" height="600" draggable="false">' +
+        '<span class="look__tag"><i class="sw-' + l.col + '"></i>' + esc(colName(l.col)) + '</span></button>' +
+        '<div class="look__body"><h3>' + esc(name) + '</h3><p>' + esc(l["shape_" + lang]) + ' · ' + esc(l["svc_" + lang]) + '</p>' +
+        '<div class="look__row"><b>' + t("from") + ' ' + chf(l.from) + '</b><a href="' + D.booking[lang] + '"' + EXT + '>' + t("bookLook") + '</a></div></div></article>';
+    }).join("") || '<p class="looks__empty">–</p>';
+    if (window.__dLooks) window.__dLooks();
+  }
+  $("#swatches").addEventListener("click", function (e) {
+    var b = e.target.closest(".swatch"); if (!b) return;
+    col = b.getAttribute("data-col"); renderLooks();
+    $("#looksGrid").scrollTo({ left: 0 });
+  });
+  $("#looksGrid").addEventListener("click", function (e) {
+    var b = e.target.closest(".look__img"); if (!b) return;
+    openLb(+b.getAttribute("data-i"), shownLooks().map(function (l) { return { img: l.img, cap: l[lang] + " · " + colName(l.col) }; }));
+  });
+
+  /* ---------- Kundinnen-Liebe (ref. Chillhouse) ---------- */
+  function renderLove() {
+    $("#loveScore").innerHTML = D.ratings.map(function (r) {
+      var score = lang === "en" ? r.score.replace(",", ".") : r.score;
+      var count = lang === "en" ? r.count.replace("’", ",") : r.count;
+      return '<a href="' + esc(r.url) + '"' + EXT + '><b>' + score + '</b><span class="stars" aria-hidden="true">★★★★★</span>' + esc(r.src) + ' · ' + count + '</a>';
     }).join("");
-  }
-  function restartRev() {
-    clearInterval(rTimer);
-    if (reduced) return;
-    rTimer = setInterval(function () { ri = (ri + 1) % D.reviews.length; renderReview(); }, 7000);
-  }
-  function goRev(i) { ri = (i + D.reviews.length) % D.reviews.length; renderReview(); restartRev(); }
-  $("#revPrev").addEventListener("click", function () { goRev(ri - 1); });
-  $("#revNext").addEventListener("click", function () { goRev(ri + 1); });
-  $("#revDots").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) goRev(+b.getAttribute("data-i")); });
-  (function () {
-    var st = $(".rev__stage"), x0 = null;
-    st.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    st.addEventListener("touchend", function (e) {
-      if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) goRev(ri + (dx < 0 ? 1 : -1));
+    var out = [], photos = D.lovePhotos;
+    D.reviews.forEach(function (r, i) {
+      out.push('<figure class="lcard"><div class="lcard__q"><span class="mark" aria-hidden="true">“</span><blockquote>' + esc(r.text) + '</blockquote>' +
+        '<figcaption><span><b>' + esc(r.who) + '</b> · ' + esc(r.src) + '</span><span class="stars" aria-hidden="true">★★★★★</span></figcaption></div></figure>');
+      if (photos[i]) out.push('<figure class="lcard lcard--photo"><img src="img/' + photos[i][0] + '.webp" alt="' + esc(lang === "de" ? photos[i][1] : photos[i][2]) + '" loading="lazy" width="600" height="800" draggable="false"></figure>');
     });
-    st.addEventListener("mouseenter", function () { clearInterval(rTimer); });
-    st.addEventListener("mouseleave", restartRev);
-  })();
+    $("#loveWall").innerHTML = out.join("");
+  }
 
   /* ---------- Abos ---------- */
   function renderAbos() {
@@ -344,7 +363,7 @@
 
   $("#year").textContent = new Date().getFullYear();
   applyLang();
-  restartRev();
-  var dSig = dots($("#sigGrid"), $("#sigDots")), dGal = dots($("#gallery"), $("#galDots"));
-  $$(".lang button").forEach(function (b) { b.addEventListener("click", function () { if (dSig) dSig(); if (dGal) dGal(); }); });
+  var dSig = dots($("#sigGrid"), $("#sigDots")), dGal = dots($("#gallery"), $("#galDots")), dLove = dots($("#loveWall"), $("#loveDots"));
+  window.__dLooks = dots($("#looksGrid"), $("#looksDots"));
+  $$(".lang button").forEach(function (b) { b.addEventListener("click", function () { if (dSig) dSig(); if (dGal) dGal(); if (dLove) dLove(); if (window.__dLooks) window.__dLooks(); }); });
 })();
