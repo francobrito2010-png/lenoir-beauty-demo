@@ -197,18 +197,51 @@
       var today = h[0] === now.day;
       return '<tr' + (today ? ' class="is-today"' : '') + '><td>' + days[h[0]] + (today ? ' · ' + t("today") : '') + '</td><td>' + (h[1] ? h[1] + ' – ' + h[2] : t("closed")) + '</td></tr>';
     }).join("") + '</tbody>';
-    var st = $("#openStatus"), th = dayH(now.day);
-    if (th && th[1] && now.min >= toMin(th[1]) && now.min < toMin(th[2])) {
-      st.className = "visit__status is-open"; st.textContent = t("openNow") + " " + th[2];
-      return;
+    var th = dayH(now.day), open = !!(th && th[1] && now.min >= toMin(th[1]) && now.min < toMin(th[2])), txt;
+    if (open) txt = t("openNow") + " " + th[2];
+    else {
+      var next = null;
+      for (var k = 0; k < 8 && !next; k++) {
+        var d = (now.day + k) % 7, h = dayH(d);
+        if (h && h[1] && (k > 0 || now.min < toMin(h[1]))) next = { k: k, d: d, h: h[1] };
+      }
+      txt = t("closedNow") + (next ? " · " + t("opensAt") + " " + (next.k === 0 ? t("today") : days[next.d]) + " " + next.h : "");
     }
-    var next = null;
-    for (var k = 0; k < 8 && !next; k++) {
-      var d = (now.day + k) % 7, h = dayH(d);
-      if (h && h[1] && (k > 0 || now.min < toMin(h[1]))) next = { k: k, d: d, h: h[1] };
-    }
-    st.className = "visit__status";
-    st.textContent = t("closedNow") + (next ? " · " + t("opensAt") + " " + (next.k === 0 ? t("today") : days[next.d]) + " " + next.h : "");
+    // mismo estado en el hero, en Kontakt y en el pie
+    [$("#openStatus")].concat($$(".js-status")).forEach(function (el) {
+      el.classList.toggle("is-open", open); el.textContent = txt;
+    });
+  }
+
+  /* ---------- Carruseles con puntitos (edición teléfono) ---------- */
+  function dots(rail, box) {
+    if (!rail || !box) return;
+    var items = rail.children;
+    var draw = function () {
+      var w = rail.scrollWidth - rail.clientWidth;
+      if (w < 4) { box.innerHTML = ""; return; }
+      var i = 0, best = Infinity, mid = rail.scrollLeft + rail.clientWidth / 2;
+      for (var k = 0; k < items.length; k++) {
+        var c = items[k].offsetLeft - rail.offsetLeft + items[k].offsetWidth / 2, dd = Math.abs(c - mid);
+        if (dd < best) { best = dd; i = k; }
+      }
+      if (rail.scrollLeft < 4) i = 0;
+      if (rail.scrollLeft > w - 4) i = items.length - 1;
+      if (box.children.length !== items.length) {
+        box.innerHTML = Array.prototype.map.call(items, function (_, k) { return '<button type="button" tabindex="-1" data-k="' + k + '"></button>'; }).join("");
+      }
+      Array.prototype.forEach.call(box.children, function (b, k) { b.setAttribute("aria-current", String(k === i)); });
+    };
+    var raf = 0;
+    rail.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }, { passive: true });
+    window.addEventListener("resize", draw);
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var it = items[+b.getAttribute("data-k")];
+      rail.scrollTo({ left: it.offsetLeft - rail.offsetLeft - (rail.clientWidth - it.offsetWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+    });
+    draw();
+    return draw;
   }
   setInterval(renderHours, 60000);
 
@@ -304,7 +337,14 @@
   });
 
   /* ---------- Arranque ---------- */
+  document.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === "u" || k === "s" || k === "p")) e.preventDefault();
+  });
+
   $("#year").textContent = new Date().getFullYear();
   applyLang();
   restartRev();
+  var dSig = dots($("#sigGrid"), $("#sigDots")), dGal = dots($("#gallery"), $("#galDots"));
+  $$(".lang button").forEach(function (b) { b.addEventListener("click", function () { if (dSig) dSig(); if (dGal) dGal(); }); });
 })();

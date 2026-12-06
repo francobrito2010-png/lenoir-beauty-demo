@@ -57,9 +57,10 @@
   </nav>
   <button class="hdr__burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   <a class="hdr__logo" href="#top" aria-label="Lenoir Beauty – Startseite">
-    <span class="wordmark">Lenoir</span>
-    <span class="wordmark__sub">Beauty &amp; Make Up</span>
+    <img class="hdr__badge" src="img/logo-badge.webp" width="40" height="40" alt="">
+    <span class="hdr__words"><span class="wordmark">Lenoir</span><span class="wordmark__sub">Beauty &amp; Make Up</span></span>
   </a>
+  <a class="hdr__menu" href="#behandlungen" data-i18n="prices">Preise</a>
   <div class="hdr__acts">
     <div class="lang" role="group" aria-label="Sprache / Language">
       <button type="button" data-lang="de" aria-pressed="true">DE</button>
@@ -103,6 +104,7 @@
         <a class="btn btn--blush js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
         <a class="btn btn--ghost" href="#behandlungen" data-i18n="heroCta2">Behandlungen &amp; Preise</a>
       </div>
+      <p class="hero__status reveal js-status"></p>
       <a class="hero__proof reveal" href="https://www.treatwell.ch/ort/lenoir-beauty/" target="_blank" rel="noopener">
         <span class="stars" aria-hidden="true">★★★★★</span>
         <span data-i18n="heroProof">4,9 aus 1’948 verifizierten Bewertungen</span>
@@ -118,7 +120,7 @@
       <!-- Sello giratorio: diseño Franco Brito -->
       <svg class="hero__seal" viewBox="0 0 200 200" aria-hidden="true">
         <defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-        <text><textPath href="#sealPath" startOffset="0">LENOIR BEAUTY ✦ RENNWEG 22 ✦ ZÜRICH ✦ SINCE 2019 ✦ </textPath></text>
+        <text><textPath href="#sealPath" startOffset="0" textLength="486" lengthAdjust="spacing">LENOIR BEAUTY ✦ RENNWEG 22 ✦ ZÜRICH ✦ SINCE 2019 ✦ </textPath></text>
         <circle cx="100" cy="100" r="3"/>
       </svg>
     </div>
@@ -139,6 +141,8 @@
       <h2 class="sec-title" data-i18n="sigTitle">Die Lieblinge unserer Kundinnen</h2>
     </header>
     <div class="sig__grid" id="sigGrid"></div>
+    <div class="dots" id="sigDots" aria-hidden="true"></div>
+    <p class="swipe-hint"><span data-i18n="swipe">Wischen oder ziehen</span> <span aria-hidden="true">→</span></p>
   </section>
 
   <!-- SERVICIOS -->
@@ -173,7 +177,11 @@
       <p class="sec-note" data-i18n="studioNote">Seit Mai 2022 am Rennweg 22: hell, ruhig und mit Liebe zum Detail eingerichtet.</p>
     </header>
     <div class="studio__rail" id="gallery" tabindex="0" aria-label="Fotogalerie"></div>
-    <div class="studio__hint"><span data-i18n="swipe">Wischen oder ziehen</span> <span aria-hidden="true">→</span></div>
+    <div class="dots" id="galDots" aria-hidden="true"></div>
+    <div class="studio__foot">
+      <p class="studio__hint"><span data-i18n="swipe">Wischen oder ziehen</span> <span aria-hidden="true">→</span></p>
+      <a class="btn btn--line" href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener"><span class="ig-lbl"><span data-i18n="igBtn">Mehr auf Instagram</span> · </span>@lenoirbeautyandmakeup</a>
+    </div>
   </section>
 
   <!-- ELEONORA -->
@@ -269,6 +277,7 @@
 </main>
 
 <footer class="ftr">
+  <div class="ftr__sky" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
   <div class="ftr__top">
     <div>
       <img src="img/logo-badge.webp" width="120" height="120" alt="Logo Lenoir Beauty &amp; Make Up" loading="lazy" class="ftr__badge">
@@ -286,7 +295,9 @@
       <a href="https://www.facebook.com/lenoirbeautyandmakeup" target="_blank" rel="noopener">Facebook</a>
     </div>
   </div>
+  <p class="ftr__status js-status"></p>
   <p class="ftr__word" aria-hidden="true">Lenoir</p>
+  <p class="ftr__script" aria-hidden="true">Lenoir Beauty</p>
   <div class="ftr__legal">
     <span>© <span id="year">2026</span> Lenoir Beauty · Rennweg 22, 8001 Zürich · UID CHE-374.972.475</span>
     <span><a href="datenschutz.html" data-i18n="privacy">Datenschutz &amp; Impressum</a> · <button type="button" class="linkbtn" id="cookieSettings" data-i18n="cookies">Cookie-Einstellungen</button></span>
