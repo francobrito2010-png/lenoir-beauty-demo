@@ -3,6 +3,9 @@
 (function () {
   "use strict";
   window.I18N.es = {
+    sheetNote: "Reserva y pago directamente en Salonkee, el sistema de reservas del estudio.",
+    sheetTreat: "Tratamiento:",
+    looksHint: "Resultados de nuestro estudio: toca una foto para ver detalles",
     helpP: "Llámanos y te asesoramos.",
     helpT: "¿No sabes qué elegir?",
     treatments: "tratamientos",

@@ -1,6 +1,9 @@
 /* Textos DE / EN. Los textos de la fundadora y del manifiesto vienen de su web actual (traducidos). */
 window.I18N = {
   de: {
+    sheetNote: "Buchung und Zahlung direkt bei Salonkee, dem Buchungssystem des Studios.",
+    sheetTreat: "Behandlung:",
+    looksHint: "Ergebnisse aus unserem Studio – Foto antippen für Details",
     helpP: "Rufen Sie uns an – wir beraten Sie gern.",
     helpT: "Unsicher, was zu Ihnen passt?",
     treatments: "Behandlungen",
@@ -69,6 +72,9 @@ window.I18N = {
     copyMsg: "Dieser Inhalt ist geschützt – Demo von Franco Brito."
   },
   en: {
+    sheetNote: "Booking and payment directly at Salonkee, the studio’s booking system.",
+    sheetTreat: "Treatment:",
+    looksHint: "Results from our studio – tap a photo for details",
     helpP: "Give us a call – we're happy to advise.",
     helpT: "Not sure what suits you?",
     treatments: "treatments",

@@ -29,7 +29,7 @@
     $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     $$(".js-book").forEach(function (a) { a.href = D.booking[lang]; });
     $("#burger").setAttribute("aria-label", $("#drawer").hidden ? t("menuOpen") : t("menuClose"));
-    renderRatings(); renderSignature(); renderTabs(); renderPanel(); renderGallery(); renderLooks(); renderLove(); renderAbos(); renderHours();
+    renderRatings(); renderSignature(); renderTabs(); renderPanel(); renderGallery(); renderLove(); renderAbos(); renderHours();
   }
   $$(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -71,9 +71,16 @@
     var all = []; s.items.forEach(function (it) { it.v.forEach(function (v) { all.push(v[1]); }); });
     var min = Math.min.apply(null, all);
     $("#svcPanel").setAttribute("aria-labelledby", "tab-" + s.id);
-    $("#svcPanel").innerHTML =
+    var looks = D.looks.filter(function (l) { return l.cat === s.id; });
+    var side = looks.length ? '<div class="svc__looks"><p class="svc__hint">' + t("looksHint") + '</p><div class="svc__rail" id="svcRail">' + looks.map(function (l) {
+      var k = D.looks.indexOf(l);
+      return '<button type="button" class="slook" data-k="' + k + '" aria-haspopup="dialog"><img src="img/' + l.img + '.webp" alt="' + esc(altOf(l)) + '" loading="lazy" width="600" height="750" draggable="false">' +
+        (l.best ? '<span class="slook__best">Bestseller</span>' : l.client ? '<span class="slook__best slook__best--soft">' + t("byClient") + '</span>' : '') +
+        '<span class="slook__cap"><b>' + esc(l[lang] || l.en) + '</b><small>' + t("from") + ' ' + chf(l.from) + '</small></span><span class="slook__plus" aria-hidden="true">+</span></button>';
+    }).join("") + '</div></div>' : '';
+    $("#svcPanel").innerHTML = (side ||
       '<div class="svc__visual"><figure><img src="img/' + s.img + '.webp" alt="' + esc(s["alt_" + lang]) + '" loading="lazy" width="600" height="750"></figure>' +
-      '<div class="svc__cap"><p>' + esc(s["lead_" + lang]) + '</p><span>' + s.items.length + ' ' + t("treatments") + ' · ' + t("from") + ' ' + chf(min) + '</span></div></div>' +
+      '<div class="svc__cap"><p>' + esc(s["lead_" + lang]) + '</p><span>' + s.items.length + ' ' + t("treatments") + ' · ' + t("from") + ' ' + chf(min) + '</span></div></div>') +
       '<ul class="svc__list">' + s.items.map(function (it) {
         return '<li class="svc__item"><h3>' + esc(it[lang]) + '</h3>' + it.v.map(function (v) {
           var name = lang === "de" ? v[2] : (lang === "es" && v[4]) || v[3];
@@ -84,6 +91,41 @@
         }).join("") + '</li>';
       }).join("") + '</ul>';
   }
+  /* ---------- Ficha de un look ---------- */
+  var sheetFocus = null;
+  function openSheet(k) {
+    var l = D.looks[k], s = D.services.filter(function (x) { return x.id === l.cat; })[0];
+    var it = s && s.items.filter(function (x) { return x.de === l.item; })[0];
+    $("#sheetImg").src = "img/" + l.img + ".webp"; $("#sheetImg").alt = altOf(l);
+    var rows = it ? it.v.map(function (v) {
+      var name = lang === "de" ? v[2] : (lang === "es" && v[4]) || v[3];
+      return '<a class="svc__var" href="' + D.booking[lang] + '"' + EXT + '><span class="vinfo">' + (name ? '<span class="vname">' + esc(name) + '</span>' : '') + '<span class="vdur">' + v[0] + ' ' + t("min") + '</span></span>' +
+        '<span class="vprice">' + (it.from ? '<small>' + t("from") + '</small> ' : '') + chf(v[1]) + '</span><span class="vgo" aria-hidden="true">→</span></a>';
+    }).join("") : '';
+    $("#sheetBody").innerHTML = '<p class="sheet__eyebrow">' + esc(s ? s[lang] : "") + (l.best ? ' · Bestseller' : '') + '</p>' +
+      '<h3 id="sheetTitle">' + esc(l[lang] || l.en) + '</h3>' +
+      '<p class="sheet__svc"><span>' + t("sheetTreat") + '</span> ' + esc(it ? it[lang] : l["svc_" + lang]) + '</p>' +
+      (s ? '<p class="sheet__lead">' + esc(s["lead_" + lang]) + '</p>' : '') +
+      (rows ? '<div class="sheet__rows">' + rows + '</div>' : '') +
+      '<a class="btn btn--ink sheet__book" href="' + D.booking[lang] + '"' + EXT + '>' + t("book") + '</a>' +
+      '<p class="sheet__note">' + t("sheetNote") + '</p>';
+    sheetFocus = document.activeElement;
+    $("#sheet").hidden = false; document.body.classList.add("no-scroll"); $("#sheetCard").scrollTop = 0; $("#sheetX").focus();
+    try { history.pushState({ sheet: 1 }, ""); } catch (e) {}
+  }
+  function closeSheet(fromBack) {
+    if ($("#sheet").hidden) return;
+    $("#sheet").hidden = true; document.body.classList.remove("no-scroll"); if (sheetFocus) sheetFocus.focus({ preventScroll: true });
+    if (fromBack !== true && history.state && history.state.sheet) history.back();
+  }
+  window.addEventListener("popstate", function () { closeSheet(true); });
+  $("#sheetX").addEventListener("click", function () { closeSheet(); });
+  $("#sheet").addEventListener("click", function (e) { if (e.target === $("#sheet")) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  $("#svcPanel").addEventListener("click", function (e) {
+    var b = e.target.closest(".slook"); if (b) openSheet(+b.getAttribute("data-k"));
+  });
+
   function selectCat(i, focus) {
     cat = (i + D.services.length) % D.services.length;
     renderTabs(); renderPanel();
@@ -158,52 +200,7 @@
   /* ---------- Lookbook: catálogo por servicio (ref. Chillhouse) ---------- */
   var col = "all";
   var catName = function (id) { var s = D.services.filter(function (x) { return x.id === id; })[0]; return s ? s[lang] : ""; };
-  var shownLooks = function () {
-    if (col !== "all") return D.looks.filter(function (l) { return l.cat === col; });
-    var groups = D.lookCats.map(function (c) { return D.looks.filter(function (l) { return l.cat === c; }); }), out = [];
-    for (var i = 0; groups.some(function (g) { return g[i]; }); i++) groups.forEach(function (g) { if (g[i]) out.push(g[i]); });
-    return out;
-  };
   var altOf = function (l) { return l["alt_" + lang] || l[lang]; };
-  var chip = function (id, label, img, n) {
-    return '<button type="button" class="swatch" data-col="' + id + '" aria-pressed="' + (col === id) + '"><img src="img/' + img + '.webp" alt="" width="30" height="30" loading="lazy" draggable="false">' + esc(label) + ' <small>' + n + '</small></button>';
-  };
-  var allOpen = false, LIMIT = 8;
-  var isPhone = function () { return window.matchMedia("(max-width: 820px)").matches; };
-  function renderLooks() {
-    var cats = D.lookCats.filter(function (c) { return D.looks.some(function (l) { return l.cat === c; }); });
-    $("#swatches").innerHTML = chip("all", t("allColors"), "logo-badge", D.looks.length) + cats.map(function (c) {
-      var mine = D.looks.filter(function (l) { return l.cat === c; });
-      return chip(c, catName(c), mine[0].img, mine.length);
-    }).join("");
-    var list = shownLooks(), cut = !allOpen && !isPhone() && list.length > LIMIT;
-    $("#looksGrid").innerHTML = (cut ? list.slice(0, LIMIT) : list).map(function (l, i) {
-      var name = l[lang];
-      return '<article class="look"><button type="button" class="look__img" data-i="' + i + '" aria-label="' + esc(name) + '">' +
-        '<img src="img/' + l.img + '.webp" alt="' + esc(altOf(l)) + '" loading="lazy" width="600" height="750" draggable="false">' +
-        '<span class="look__tag">' + esc(catName(l.cat)) + '</span>' +
-        (l.best ? '<span class="look__best">Bestseller</span>' : l.client ? '<span class="look__client">' + t("byClient") + '</span>' : '') + '</button>' +
-        '<div class="look__body"><p class="look__svc">' + esc(l["svc_" + lang]) + '</p><h3>' + esc(name) + '</h3>' +
-        '<div class="look__row"><span class="look__price"><small>' + t("from") + '</small> ' + chf(l.from) + '</span><a class="look__btn" href="' + D.booking[lang] + '"' + EXT + '>' + t("bookLook") + '</a></div></div></article>';
-    }).join("") || '<p class="looks__empty">–</p>';
-    var more = $("#looksMore"); more.hidden = !cut && !(allOpen && list.length > LIMIT && !isPhone());
-    more.textContent = cut ? t("showAll").replace("{n}", list.length) : t("showLess");
-    if (window.__dLooks) window.__dLooks();
-  }
-  $("#swatches").addEventListener("click", function (e) {
-    var b = e.target.closest(".swatch"); if (!b) return;
-    col = b.getAttribute("data-col"); allOpen = false; renderLooks();
-    $("#looksGrid").scrollTo({ left: 0 });
-  });
-  $("#looksMore").addEventListener("click", function () {
-    allOpen = !allOpen; renderLooks();
-    if (!allOpen) $("#lookbook").scrollIntoView({ behavior: "smooth" });
-  });
-  $("#looksGrid").addEventListener("click", function (e) {
-    var b = e.target.closest(".look__img"); if (!b) return;
-    openLb(+b.getAttribute("data-i"), shownLooks().map(function (l) { return { img: l.img, cap: l[lang] + " · " + catName(l.cat) }; }));
-  });
-
   /* ---------- Kundinnen-Liebe (ref. Chillhouse) ---------- */
   function renderLove() {
     $("#loveScore").innerHTML = D.ratings.map(function (r) {
@@ -410,6 +407,5 @@
   $("#year").textContent = new Date().getFullYear();
   applyLang();
   var dSig = dots($("#sigGrid"), $("#sigDots")), dGal = dots($("#gallery"), $("#galDots")), dLove = dots($("#loveWall"), $("#loveDots"));
-  window.__dLooks = dots($("#looksGrid"), $("#looksDots"));
   $$(".lang button").forEach(function (b) { b.addEventListener("click", function () { if (dSig) dSig(); if (dGal) dGal(); if (dLove) dLove(); if (window.__dLooks) window.__dLooks(); }); });
 })();

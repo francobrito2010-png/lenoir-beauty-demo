@@ -48,7 +48,6 @@
 <header class="hdr" id="hdr">
   <nav class="hdr__nav" aria-label="Hauptmenü">
     <a href="#behandlungen" data-i18n="navPrices">Preise &amp; Behandlungen</a>
-    <a href="#lookbook" data-i18n="nav8">Lookbook</a>
     <a href="#studio" data-i18n="nav2">Studio</a>
     <a href="#eleonora" data-i18n="nav3">Über uns</a>
     <a href="#kontakt" data-i18n="nav5">Kontakt</a>
@@ -72,7 +71,6 @@
   <nav aria-label="Menü">
     <a href="#behandlungen" data-i18n="navPrices">Preise &amp; Behandlungen</a>
     <a href="#signature" data-i18n="nav6">Signature</a>
-    <a href="#lookbook" data-i18n="nav8">Katalog</a>
     <a href="#bewertungen" data-i18n="nav4">Bewertungen</a>
     <a href="#studio" data-i18n="nav2">Studio</a>
     <a href="#eleonora" data-i18n="nav3">Über uns</a>
@@ -165,22 +163,6 @@
         <a class="btn btn--ghost" href="tel:+41765629175">+41 76 562 91 75</a>
       </div>
     </div>
-  </section>
-
-  <!-- KATALOG: catálogo de venta por servicio (ref. Chillhouse) (ref. Chillhouse "Shop by color") -->
-  <section class="looks" id="lookbook">
-    <header class="sec-head sec-head--split">
-      <div>
-        <p class="eyebrow" data-i18n="looksEyebrow">Lookbook</p>
-        <h2 class="sec-title" data-i18n-html="looksTitle">Finden Sie Ihren <em>Look.</em></h2>
-      </div>
-      <p class="sec-note" data-i18n="looksNote">Echte Arbeiten und Räume aus unserem Studio: Nägel, Make-up, Brauen &amp; Wimpern, Facials und mehr. Kategorie wählen und direkt buchen.</p>
-    </header>
-    <div class="swatches" id="swatches" role="group" aria-label="Kategorien" data-i18n-aria="looksAria"></div>
-    <div class="looks__grid" id="looksGrid"></div>
-    <div class="dots" id="looksDots" aria-hidden="true"></div>
-    <div class="looks__more"><button type="button" class="btn btn--line" id="looksMore" hidden></button></div>
-    <div class="looks__foot"><a class="btn btn--line" href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener" data-i18n="looksMore">Mehr auf Instagram</a></div>
   </section>
 
   <!-- KUNDINNEN-LIEBE (ref. Chillhouse "Words from our favorite humans") -->
@@ -391,7 +373,6 @@
       <h3 data-i18n="ftrDiscover">Entdecken</h3>
       <ul>
         <li><a href="#behandlungen" data-i18n="navPrices">Preise &amp; Behandlungen</a></li>
-        <li><a href="#lookbook" data-i18n="nav8">Katalog</a></li>
         <li><a href="#bewertungen" data-i18n="nav4">Bewertungen</a></li>
         <li><a href="#eleonora" data-i18n="nav3">Über uns</a></li>
         <li><a href="#geschenk" data-i18n="navGift">Gutscheine &amp; App</a></li>
@@ -420,6 +401,15 @@
   <a href="https://www.google.com/maps/place/Lenoir+Beauty/@47.3729379,8.5397991,17z/data=!3m1!4b1!4m6!3m5!1s0x479aa15ce603e2a1:0x72f3d84de2e38488!8m2!3d47.3729379!4d8.5397991!16s%2Fg%2F11fsrxx691" target="_blank" rel="noopener" data-i18n="route2">Route</a>
   <a class="mbar__book js-book" href="https://salonkee.ch/salon/lenoir-beauty?lang=de" target="_blank" rel="noopener" data-i18n="book">Termin buchen</a>
 </nav>
+
+<!-- Ficha de cada look: qué es, qué incluye, precio y reserva -->
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet__card" id="sheetCard">
+    <button type="button" class="sheet__x" id="sheetX" aria-label="Schliessen" data-i18n-aria="abClose">×</button>
+    <div class="sheet__img"><img id="sheetImg" src="img/logo-badge.webp" alt=""></div>
+    <div class="sheet__body" id="sheetBody"></div>
+  </div>
+</div>
 
 <!-- Lightbox -->
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto">
