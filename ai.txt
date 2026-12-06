@@ -1,0 +1,4 @@
+# Lenoir Beauty – Demo Franco Brito. Kein KI-Training, kein Scraping.
+User-Agent: *
+Disallow: /
+Disallow: *

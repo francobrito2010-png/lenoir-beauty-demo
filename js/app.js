@@ -110,12 +110,17 @@
       '<a class="btn btn--ink sheet__book" href="' + D.booking[lang] + '"' + EXT + '>' + t("book") + '</a>' +
       '<p class="sheet__note">' + t("sheetNote") + '</p>';
     sheetFocus = document.activeElement;
+    clearTimeout(sheetT); $("#sheet").classList.remove("is-closing");
     $("#sheet").hidden = false; document.body.classList.add("no-scroll"); $("#sheetCard").scrollTop = 0; $("#sheetX").focus();
     try { history.pushState({ sheet: 1 }, ""); } catch (e) {}
   }
+  var sheetT;
   function closeSheet(fromBack) {
-    if ($("#sheet").hidden) return;
-    $("#sheet").hidden = true; document.body.classList.remove("no-scroll"); if (sheetFocus) sheetFocus.focus({ preventScroll: true });
+    if ($("#sheet").hidden || $("#sheet").classList.contains("is-closing")) return;
+    var sh = $("#sheet");
+    if (reduced) sh.hidden = true;
+    else { sh.classList.add("is-closing"); clearTimeout(sheetT); sheetT = setTimeout(function () { sh.hidden = true; sh.classList.remove("is-closing"); }, 250); }
+    document.body.classList.remove("no-scroll"); if (sheetFocus) sheetFocus.focus({ preventScroll: true });
     if (fromBack !== true && history.state && history.state.sheet) history.back();
   }
   window.addEventListener("popstate", function () { closeSheet(true); });
@@ -364,6 +369,26 @@
       en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } });
     }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
     $$(".reveal").forEach(function (el) { io.observe(el); });
+    // tarjetas que entran una detrás de otra
+    var io2 = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        var el = x.target; el.classList.add("is-in"); io2.unobserve(el);
+        setTimeout(function () { el.classList.remove("stagger", "is-in"); Array.prototype.forEach.call(el.children, function (c) { c.style.removeProperty("--i"); }); }, 1600);
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
+    $$(".love__wall, .studio__rail, .shop__grid, .shop__abolist, .club__steps, .trust__list, .visit__links").forEach(function (el) {
+      el.classList.add("stagger");
+      Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty("--i", Math.min(i, 6)); });
+      io2.observe(el);
+    });
+    // las fotos aparecen con un fundido en vez de saltar
+    $$('img[loading="lazy"]').forEach(function (im) {
+      if (im.complete && im.naturalWidth) return;
+      im.classList.add("lz");
+      var ok = function () { im.classList.add("ok"); };
+      im.addEventListener("load", ok, { once: true }); im.addEventListener("error", ok, { once: true });
+    });
   } else {
     $$(".reveal").forEach(function (el) { el.classList.add("is-in"); });
   }
@@ -391,17 +416,21 @@
   }
 
   /* ---------- Anticopia ligera (muestra) ---------- */
-  document.addEventListener("contextmenu", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
-  document.addEventListener("dragstart", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
-  document.addEventListener("copy", function (e) {
-    var sel = String(window.getSelection() || "");
-    if (sel.length > 200 && e.clipboardData) { e.preventDefault(); e.clipboardData.setData("text/plain", t("copyMsg")); }
+  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  document.addEventListener("dragstart", function (e) { if (e.target.closest && e.target.closest("img, a")) e.preventDefault(); });
+  ["copy", "cut"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (e.target.closest && e.target.closest("input, textarea")) return;
+      e.preventDefault(); if (e.clipboardData) e.clipboardData.setData("text/plain", t("copyMsg"));
+    });
   });
+  try { console.log("%c© Lenoir Beauty · Design & Code: Franco Brito", "font:600 14px serif;color:#b5655a", "\nAlle Rechte vorbehalten. Kopieren, Scraping und KI-Training sind untersagt."); } catch (e) {}
 
   /* ---------- Arranque ---------- */
   document.addEventListener("keydown", function (e) {
     var k = (e.key || "").toLowerCase();
     if ((e.ctrlKey || e.metaKey) && (k === "u" || k === "s" || k === "p")) e.preventDefault();
+    if (e.key === "F12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === "i" || k === "j" || k === "c"))) e.preventDefault();
   });
 
   $("#year").textContent = new Date().getFullYear();

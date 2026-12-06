@@ -75,7 +75,8 @@
     openNow: "Abierto ahora · hasta las", closedNow: "Cerrado ahora", opensAt: "abre", closed: "Cerrado", today: "hoy",
     days: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
     prev: "Opinión anterior", next: "Opinión siguiente", menuOpen: "Abrir menú", menuClose: "Cerrar menú",
-    copyMsg: "Este contenido está protegido: demo de Franco Brito."
+    copyMsg: "Este contenido está protegido: demo de Franco Brito.",
+    rights: "Todos los derechos reservados. Prohibida la copia y el entrenamiento de IA."
   };
 
   /* Textos de data.js: inglés → español. Lo que no está aquí (nombres de looks como "Pearl Chrome") queda en inglés. */

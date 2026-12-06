@@ -154,6 +154,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero__award span:last-child { display: flex; flex-direction: column; line-height: 1.15; }
 .hero__award small { font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .hero__award b { font: 500 14px var(--sans); }
+@keyframes sheetDown { to { transform: translateY(60px); opacity: 0; } }
 @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 .hero__scroll { position: absolute; left: 50%; bottom: 24px; width: 22px; height: 36px; border: 1px solid var(--line); border-radius: 20px; transform: translateX(-50%); }
@@ -614,7 +615,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .slook__cap b { font-size: 18px; }
   .svc__hint { font-size: 10.5px; }
   .sheet { place-items: end stretch; padding: 0; }
-  .sheet__card { grid-template-columns: 1fr; width: 100%; max-height: 90vh; border-radius: 26px 26px 0 0; animation: sheetUp .35s var(--ease); }
+  .sheet__card { grid-template-columns: 1fr; width: 100%; max-height: 90vh; border-radius: 26px 26px 0 0; animation: sheetUp .38s var(--ease); }
+  .sheet.is-closing .sheet__card { animation: sheetDown .26s var(--ease) forwards; }
   .sheet__img img { height: 34vh; min-height: 0; }
   .sheet__body { padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); }
   .sheet__body h3 { font-size: 32px; }
@@ -690,7 +692,37 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .lb__nav { position: absolute; bottom: 24px; }
   .lb__prev { left: calc(50% - 60px); } .lb__next { right: calc(50% - 60px); }
 }
+/* ---------- Transiciones suaves (v4.2) ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+img { -webkit-user-drag: none; }
+.hero__text > .reveal:nth-child(1) { transition-delay: .05s; }
+.hero__text > .reveal:nth-child(2) { transition-delay: .15s; }
+.hero__text > .reveal:nth-child(3) { transition-delay: .25s; }
+.hero__text > .reveal:nth-child(4) { transition-delay: .35s; }
+.hero__text > .reveal:nth-child(5) { transition-delay: .45s; }
+.hero__text > .reveal:nth-child(6) { transition-delay: .55s; }
+.hero__text > .reveal:nth-child(7) { transition-delay: .65s; }
+.hero__media { animation: heroIn 1.2s var(--ease) backwards; }
+.hero__card { animation: popIn .9s .5s var(--ease) backwards; }
+.hero__award { animation: popIn .9s .7s var(--ease) backwards; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(26px) scale(.985); } }
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+.stagger > * { opacity: 0; transform: translateY(18px); transition: opacity .75s var(--ease), transform .75s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+.stagger.is-in > * { opacity: 1; transform: none; }
+.lz { opacity: 0; transition: opacity .7s var(--ease); }
+.lz.ok { opacity: 1; }
+.btn:active, .slook:active, .svc__var:active, .svc__tab:active { transform: scale(.97); }
+.sheet__card { animation: cardIn .35s var(--ease); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.sheet.is-closing { animation: fadeOut .24s var(--ease) forwards; }
+.sheet.is-closing .sheet__card { animation: cardOut .24s var(--ease) forwards; }
+@keyframes fadeOut { to { opacity: 0; } }
+@keyframes cardOut { to { opacity: 0; transform: translateY(24px) scale(.98); } }
+.svc__panel > * { animation: fadeIn .45s var(--ease); }
+@media print { body { display: none !important; } html::after { content: "© Lenoir Beauty · Demo Franco Brito – Alle Rechte vorbehalten."; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
+  .stagger > *, .lz { opacity: 1; transform: none; }
 }
