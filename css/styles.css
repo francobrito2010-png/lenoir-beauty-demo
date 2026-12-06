@@ -1,3 +1,4 @@
+/* Paleta: Coral Reef (elegida por Franco, dic. 2026) */
 /* =====================================================================
    LENOIR BEAUTY — v2 "Crème" · claro, etéreo y editorial
    Diseño: Franco Brito. Paleta: blush del logo + crema, salvia (el olivo
@@ -6,20 +7,20 @@
    y Townhouse (barra fija con "Book now").
    ===================================================================== */
 :root {
-  --bg: #fbf7f2;          /* crema */
-  --bg-2: #f4ece3;        /* arena */
-  --paper: #fffdfa;
-  --ink: #3a2a23;         /* cacao */
-  --ink-2: #5b463c;
-  --muted: #8a766b;
-  --line: rgba(58, 42, 35, .13);
-  --blush: #efc4be;       /* logo */
-  --blush-2: #f7e1dd;
-  --rose: #a5615a;        /* acento legible sobre crema */
-  --cocoa: #6b3a2a;
-  --sage: #e4e6d6;        /* olivo */
-  --lilac: #ece3ef;       /* neón */
-  --peach: #f8e3d6;
+  --bg: #fdf7f4;          /* crema */
+  --bg-2: #f8e6df;        /* arena */
+  --paper: #fffbf9;
+  --ink: #3b2621;         /* cacao */
+  --ink-2: #5f413a;
+  --muted: #93736b;
+  --line: rgba(59, 38, 33, .13);
+  --blush: #f7b9a6;       /* logo */
+  --blush-2: #fcdcd1;
+  --rose: #c76250;        /* acento legible sobre crema */
+  --cocoa: #6e2e22;
+  --sage: #e5e8d8;        /* olivo */
+  --lilac: #f0e3ec;       /* neón */
+  --peach: #fbe0d3;
   --serif: "Cormorant Garamond", "Times New Roman", serif;
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
   --script: "Pinyon Script", "Snell Roundhand", cursive;
@@ -28,7 +29,7 @@
   --max: 1320px;
   --hdr: 84px;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --shadow: 0 24px 60px -28px rgba(107, 58, 42, .35);
+  --shadow: 0 24px 60px -28px rgba(110, 46, 34, .35);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

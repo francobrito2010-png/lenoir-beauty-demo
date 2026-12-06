@@ -5,6 +5,7 @@
   "use strict";
   var K = ["bg", "bg-2", "paper", "ink", "ink-2", "muted", "blush", "blush-2", "rose", "cocoa", "sage", "lilac", "peach"];
   var P = [
+    ["Coral Reef",       "fdf7f4 f8e6df fffbf9 3b2621 5f413a 93736b f7b9a6 fcdcd1 c76250 6e2e22 e5e8d8 f0e3ec fbe0d3"],
     ["Crème Rosé",       "fbf7f2 f4ece3 fffdfa 3a2a23 5b463c 8a766b efc4be f7e1dd a5615a 6b3a2a e4e6d6 ece3ef f8e3d6"],
     ["Vanilla Latte",    "faf6ef f1e8da fffcf6 3b2f25 5d4c3d 8b7a68 e6cfae f3e6d2 9a6b3f 5e3e22 e7e6d3 efe7e3 f6e7d4"],
     ["Champagne",        "fbf8f1 f2ebdc fffdf8 33302a 57524a 8a8273 e9d9b4 f5edda a0834a 5d4a25 e6e7d8 ece8f0 f7ecd9"],
@@ -16,7 +17,6 @@
     ["Cherry Blossom",   "fdf8f8 f6e8ea fffcfc 3b2629 5e4246 917478 f2bfc8 f9e1e6 b05a6b 6e2f3c e6e8da efe3ef fae6e1"],
     ["Blush Plum",       "fbf6f6 f2e6e8 fffcfc 2a1a22 4c3540 816a74 e9bccb f5dde5 8c3f5e 4a1f33 e4e5d8 ede0ec f6e3df"],
     ["Peach Milk",       "fdf7f3 f7e9df fffcfa 3d2a22 604539 92766a f5c9b3 fbe4d8 b46a4f 6e3b28 e6e6d6 efe4ee fbe3d4"],
-    ["Coral Reef",       "fdf7f4 f8e6df fffbf9 3b2621 5f413a 93736b f7b9a6 fcdcd1 c76250 6e2e22 e5e8d8 f0e3ec fbe0d3"],
     ["Terracotta Sun",   "faf4ee f1e3d6 fffaf5 3a271e 5e4334 927566 e8b99b f4dccb b0603d 6b3420 e6e3d1 eee2e4 f7dfcc"],
     ["Butter Yellow",    "fdfaf0 f6eed6 fffef8 37321f 5a533b 8c8468 f3dea0 f9eecc a88a2e 5e4c16 e6e9d2 eee9ef f8ead6"],
     ["Pistachio",        "f8f9f1 ecf0dc fdfdf8 2f3424 4f5642 808873 d2deb0 e8efd2 77894a 425023 e1ead0 ece8ef f5ecd8"],
