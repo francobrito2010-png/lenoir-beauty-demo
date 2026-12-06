@@ -80,7 +80,7 @@
     <a href="#studio" data-i18n="nav2">Studio</a>
     <a href="#eleonora" data-i18n="nav3">Über uns</a>
     <a href="#bewertungen" data-i18n="nav4">Bewertungen</a>
-    <a href="#geschenk" data-i18n="nav7">Gutscheine &amp; Abos</a>
+    <a href="#geschenk" data-i18n="nav7">Shop &amp; Gutscheine</a>
     <a href="#kontakt" data-i18n="nav5">Kontakt</a>
   </nav>
   <div class="drawer__foot">
@@ -94,6 +94,13 @@
 </div>
 
 <main id="main">
+
+  <aside class="appbar" id="appbar" hidden>
+    <span class="appbar__icon" aria-hidden="true"><img src="img/logo-badge.webp" alt="" width="34" height="34"></span>
+    <p data-i18n-html="abText"><b>Neu:</b> die Lenoir Beauty App – Punkte sammeln, Rabatte einlösen.</p>
+    <a class="appbar__btn js-applink" href="https://apps.apple.com/us/app/lenoir-beauty/id6757949841" target="_blank" rel="noopener" data-i18n="abBtn">App laden</a>
+    <button type="button" class="appbar__x" id="appbarX" aria-label="Schliessen" data-i18n-aria="abClose">×</button>
+  </aside>
 
   <!-- HERO -->
   <section class="hero" id="top">
@@ -151,7 +158,76 @@
     <p class="swipe-hint"><span data-i18n="swipe">Wischen oder ziehen</span> <span aria-hidden="true">→</span></p>
   </section>
 
-  <!-- NAIL LOOKS: catálogo por color (ref. Chillhouse "Shop by color") -->
+  <!-- SHOP: Gutscheine + Abos (venta directa en Salonkee) -->
+  <section class="shop" id="geschenk">
+    <header class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow" data-i18n="shopEyebrow">Shop</p>
+        <h2 class="sec-title" data-i18n-html="shopTitle">Schenken, sparen, <em>sammeln.</em></h2>
+      </div>
+      <p class="sec-note" data-i18n="shopNote">Gutscheine und Abos direkt online kaufen – sicher über unseren Buchungspartner Salonkee.</p>
+    </header>
+    <div class="shop__grid">
+      <article class="gc">
+        <div class="gc__visual" aria-hidden="true">
+          <div class="gc__card">
+            <img src="img/logo-badge.webp" alt="" width="64" height="64">
+            <span class="gc__script" data-i18n="gcCard">Gutschein</span>
+            <span class="gc__brand">LENOIR BEAUTY · ZÜRICH</span>
+            <span class="gc__amt" id="gcAmt">CHF 100</span>
+          </div>
+          <div class="gc__card gc__card--back"></div>
+        </div>
+        <div class="gc__body">
+          <p class="eyebrow" data-i18n="gcEyebrow">Geschenkgutschein</p>
+          <h3 data-i18n="gcTitle">Ein Moment nur für sie.</h3>
+          <p data-i18n="gcText">Betrag und Motiv wählen – Geburtstag, Weihnachten, Love oder Winter – mit persönlicher Nachricht. Einlösbar für jede Behandlung im Studio.</p>
+          <div class="gc__amounts" id="gcAmounts" role="group" aria-label="CHF"></div>
+          <a class="btn btn--ink js-gift" href="https://salonkee.ch/salon/lenoir-beauty/gift-card" target="_blank" rel="noopener"><span data-i18n="gcBtn">Gutschein kaufen</span> <span aria-hidden="true">→</span></a>
+          <p class="gc__fine" data-i18n="gcFine">Sofort per E-Mail · Betrag im nächsten Schritt bestätigen</p>
+        </div>
+      </article>
+      <div class="shop__abos">
+        <p class="eyebrow" data-i18n="aboEyebrow">Abos · einmal zahlen, flexibel buchen</p>
+        <div id="abos" class="shop__abolist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LENOIR CLUB: su app de fidelidad (iOS + Android) -->
+  <section class="club" id="app">
+    <div class="club__in">
+      <div class="club__text">
+        <p class="eyebrow" data-i18n="clubEyebrow">Lenoir Beauty App</p>
+        <h2 class="sec-title" data-i18n-html="clubTitle">Jeder Besuch zahlt sich <em>aus.</em></h2>
+        <p class="club__lead" data-i18n="clubText">Mit der kostenlosen Lenoir Beauty App sammeln Sie Punkte und lösen sie gegen Rabatte oder Gratis-Produkte ein.</p>
+        <ol class="club__steps">
+          <li><b data-i18n="st1t">Gratis laden</b><span data-i18n="st1p">Für iPhone und Android.</span></li>
+          <li><b data-i18n="st2t">Punkte sammeln</b><span data-i18n="st2p">Bei jedem Besuch, für Social-Media-Aktionen und Umfragen.</span></li>
+          <li><b data-i18n="st3t">Einlösen</b><span data-i18n="st3p">Gegen Rabatte oder Gratis-Produkte im Studio.</span></li>
+        </ol>
+        <div class="stores">
+          <a class="store js-ios" href="https://apps.apple.com/us/app/lenoir-beauty/id6757949841" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18.5h4"/></svg><span><small data-i18n="getOn">Laden im</small>App Store</span></a>
+          <a class="store js-android" href="https://play.google.com/store/apps/details?id=ch.lenoirbeauty.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg><span><small data-i18n="getOn2">Jetzt bei</small>Google Play</span></a>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone__screen">
+          <div class="phone__top"><img src="img/logo-badge.webp" alt="" width="40" height="40"><span>Lenoir Beauty</span></div>
+          <div class="phone__card"><span class="phone__ring"><b>✦</b></span><span class="phone__lbl" data-i18n="mkPoints">Ihre Punkte</span></div>
+          <ul class="phone__list">
+            <li><i>✓</i><span data-i18n="mk1">Besuch im Studio</span></li>
+            <li><i>✓</i><span data-i18n="mk2">Social-Media-Aktion</span></li>
+            <li><i>✓</i><span data-i18n="mk3">Umfrage</span></li>
+          </ul>
+          <div class="phone__reward"><span data-i18n="mk4">Einlösen gegen</span><b data-i18n="mk5">Rabatt · Gratis-Produkt</b></div>
+        </div>
+        <span class="phone__note" data-i18n="mkNote">Illustration</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG: catálogo de venta por servicio (ref. Chillhouse) (ref. Chillhouse "Shop by color") -->
   <section class="looks" id="lookbook">
     <header class="sec-head sec-head--split">
       <div>
@@ -163,6 +239,7 @@
     <div class="swatches" id="swatches" role="group" aria-label="Kategorien" data-i18n-aria="looksAria"></div>
     <div class="looks__grid" id="looksGrid"></div>
     <div class="dots" id="looksDots" aria-hidden="true"></div>
+    <div class="looks__more"><button type="button" class="btn btn--line" id="looksMore" hidden></button></div>
     <div class="looks__foot"><a class="btn btn--line" href="https://www.instagram.com/lenoirbeautyandmakeup/" target="_blank" rel="noopener" data-i18n="looksMore">Mehr auf Instagram</a></div>
   </section>
 
@@ -251,27 +328,6 @@
     </div>
   </section>
 
-  <!-- REGALO Y ABOS -->
-  <section class="gift" id="geschenk">
-    <header class="sec-head">
-      <p class="eyebrow" data-i18n="giftEyebrow">Schenken &amp; sparen</p>
-      <h2 class="sec-title" data-i18n="giftTitle">Gutscheine, Abos &amp; Treueprogramm</h2>
-    </header>
-    <div class="gift__grid">
-      <article class="gcard gcard--feature">
-        <h3 data-i18n="g1t">Geschenkgutschein</h3>
-        <p data-i18n="g1p">Online kaufen, sofort verschenken – für jede Behandlung im Studio.</p>
-        <a class="btn btn--blush" href="https://salonkee.ch/salon/lenoir-beauty/gift-card" target="_blank" rel="noopener" data-i18n="g1b">Gutschein kaufen</a>
-      </article>
-      <div id="abos" class="gift__abos"></div>
-      <article class="gcard gcard--app">
-        <h3 data-i18n="g3t">Lenoir Beauty App</h3>
-        <p data-i18n="g3p">Unser Treueprogramm für Stammkundinnen – jetzt im App Store.</p>
-        <a class="btn btn--line" href="https://apps.apple.com/us/app/lenoir-beauty/id6757949841" target="_blank" rel="noopener" data-i18n="g3b">Im App Store ansehen</a>
-      </article>
-    </div>
-  </section>
-
   <!-- CONTACTO -->
   <section class="visit" id="kontakt">
    <div class="visit__in">
@@ -325,7 +381,7 @@
         <li><a href="#lookbook" data-i18n="nav8">Lookbook</a></li>
         <li><a href="#studio" data-i18n="nav2">Studio</a></li>
         <li><a href="#eleonora" data-i18n="nav3">Über uns</a></li>
-        <li><a href="#geschenk" data-i18n="nav7">Gutscheine &amp; Abos</a></li>
+        <li><a href="#geschenk" data-i18n="nav7">Shop &amp; Gutscheine</a></li>
       </ul>
     </div>
     <div class="ftr__col">

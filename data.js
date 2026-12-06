@@ -11,6 +11,10 @@ window.LB = {
   },
   giftcard: "https://salonkee.ch/salon/lenoir-beauty/gift-card",
   app: "https://apps.apple.com/us/app/lenoir-beauty/id6757949841",
+  appAndroid: "https://play.google.com/store/apps/details?id=ch.lenoirbeauty.app",
+  subscriptions: "https://salonkee.ch/salon/lenoir-beauty/subscriptions",
+  /* Gutscheine en Salonkee: importes y motivos reales (dic. 2026) */
+  giftAmounts: [50, 75, 100],
   instagram: "https://www.instagram.com/lenoirbeautyandmakeup/",
   tiktok: "https://www.tiktok.com/@lenoirbeautyandmakeup",
   facebook: "https://www.facebook.com/lenoirbeautyandmakeup",
@@ -30,12 +34,16 @@ window.LB = {
     { src: "Google", score: "4,7", count: "42", url: "https://www.google.com/maps/place/Lenoir+Beauty/@47.3729379,8.5397991,17z/data=!3m1!4b1!4m6!3m5!1s0x479aa15ce603e2a1:0x72f3d84de2e38488!8m2!3d47.3729379!4d8.5397991!16s%2Fg%2F11fsrxx691" }
   ],
   // Reseñas verificadas, copiadas tal cual (nombre de pila + plataforma)
+  /* Opiniones reales, sin cambios (Treatwell y Salonkee, dic. 2026). svc/by = tratamiento y profesional según la plataforma */
   reviews: [
+    { text: "Ich würde mehr Sterne geben, wenn es möglich wäre. Katia‘s Arbeit ist einfach perfekt! Meine Nägel sehen jedesmal super aus und sie halten immer sehr gut.", who: "Mariam", src: "Treatwell", svc: "Gel Manicure", by: "Katia" },
     { text: "The best nail salon in Zurich! They do the manicure and pedicure so good! And they’re all super nice always.", who: "Victoria", src: "Salonkee" },
-    { text: "Ich würde mehr Sterne geben, wenn es möglich wäre. Katia‘s Arbeit ist einfach perfekt! Meine Nägel sehen jedesmal super aus und sie halten immer sehr gut.", who: "Mariam", src: "Treatwell" },
-    { text: "I had a very nice experience. Finally my nails look very nice despite that they are usually weak and short. Now I have beautiful and long nails that I am proud of.", who: "Agnieszka", src: "Treatwell" },
-    { text: "Miranda is absolutely lovely, friendly, and welcoming. She made my experience even better!", who: "Jasmine", src: "Salonkee" },
-    { text: "Very nice atmosphere and beauticians, would recommend.", who: "Yeva", src: "Treatwell" }
+    { text: "I had a very nice experience. Finally my nails look very nice despite that they are usually weak and short. Now I have beautiful and long nails that I am proud of.", who: "Agnieszka", src: "Treatwell", svc: "Gel Manicure", by: "Katia" },
+    { text: "Miranda is absolutely lovely, friendly, and welcoming. She made my experience even better!", who: "Jasmine", src: "Salonkee", by: "Miranda" },
+    { text: "Very nice atmosphere and beauticians, would recommend.", who: "Yeva", src: "Treatwell", svc: "Augenbrauenlaminierung", by: "Giulia" },
+    { text: "Super danke wie immer. Komme bald wieder.", who: "Livia", src: "Treatwell", svc: "Gel Manicure", by: "Eleonora" },
+    { text: "Absolut perfekt!!", who: "Noemi", src: "Salonkee" },
+    { text: "Super wie jedesmal 😍", who: "Laura", src: "Treatwell", svc: "Gel Pedicure" }
   ],
 
   /* Servicios: v = [minutos, CHF, variante DE, variante EN] (fuente: Salonkee) */
@@ -200,9 +208,9 @@ window.LB = {
       alt_de: "Wimpern Nahaufnahme", alt_en: "Lashes close-up" },
     { img: "brows-eye", cat: "brows", de: "Soft Brows", en: "Soft Brows", svc_de: "Brauen & Wimpern", svc_en: "Brows & lashes", from: 25,
       alt_de: "Augenbraue und Auge Nahaufnahme", alt_en: "Brow and eye close-up" },
-    { img: "studio-facial-room", cat: "face", de: "Hydrafacial™", en: "Hydrafacial™", svc_de: "Hydrafacial™ Deluxe · 90 Min.", svc_en: "Hydrafacial™ Deluxe · 90 min", from: 200,
+    { img: "studio-facial-room", cat: "face", best: true, de: "Hydrafacial™", en: "Hydrafacial™", svc_de: "Hydrafacial™ Deluxe · 90 Min.", svc_en: "Hydrafacial™ Deluxe · 90 min", from: 200,
       alt_de: "Behandlungsraum mit Hydrafacial™-Gerät", alt_en: "Treatment room with Hydrafacial™ device" },
-    { img: "products-skincare", cat: "face", de: "Korean Glass Glow", en: "Korean Glass Glow", svc_de: "Facial · 60 Min.", svc_en: "Facial · 60 min", from: 200,
+    { img: "products-skincare", cat: "face", best: true, de: "Korean Glass Glow", en: "Korean Glass Glow", svc_de: "Facial · 60 Min.", svc_en: "Facial · 60 min", from: 200,
       alt_de: "Pflegeprodukte auf Marmor", alt_en: "Skincare products on marble" },
     { img: "pedicure-bowl", cat: "pedi", de: "Pedicure Deluxe", en: "Pedicure Deluxe", svc_de: "Bad · Peeling · Massage", svc_en: "Bath · scrub · massage", from: 104,
       alt_de: "Pediküre-Lounge mit Marmorschale", alt_en: "Pedicure lounge with marble bowl" },

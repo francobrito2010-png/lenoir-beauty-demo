@@ -163,26 +163,36 @@
   var chip = function (id, label, img, n) {
     return '<button type="button" class="swatch" data-col="' + id + '" aria-pressed="' + (col === id) + '"><img src="img/' + img + '.webp" alt="" width="30" height="30" loading="lazy" draggable="false">' + esc(label) + ' <small>' + n + '</small></button>';
   };
+  var allOpen = false, LIMIT = 8;
+  var isPhone = function () { return window.matchMedia("(max-width: 820px)").matches; };
   function renderLooks() {
     var cats = D.lookCats.filter(function (c) { return D.looks.some(function (l) { return l.cat === c; }); });
     $("#swatches").innerHTML = chip("all", t("allColors"), "logo-badge", D.looks.length) + cats.map(function (c) {
       var mine = D.looks.filter(function (l) { return l.cat === c; });
       return chip(c, catName(c), mine[0].img, mine.length);
     }).join("");
-    $("#looksGrid").innerHTML = shownLooks().map(function (l, i) {
+    var list = shownLooks(), cut = !allOpen && !isPhone() && list.length > LIMIT;
+    $("#looksGrid").innerHTML = (cut ? list.slice(0, LIMIT) : list).map(function (l, i) {
       var name = l[lang];
       return '<article class="look"><button type="button" class="look__img" data-i="' + i + '" aria-label="' + esc(name) + '">' +
         '<img src="img/' + l.img + '.webp" alt="' + esc(altOf(l)) + '" loading="lazy" width="600" height="750" draggable="false">' +
-        '<span class="look__tag">' + esc(catName(l.cat)) + '</span>' + (l.client ? '<span class="look__client">' + t("byClient") + '</span>' : '') + '</button>' +
-        '<div class="look__body"><h3>' + esc(name) + '</h3><p>' + esc(l["svc_" + lang]) + '</p>' +
-        '<div class="look__row"><b>' + t("from") + ' ' + chf(l.from) + '</b><a href="' + D.booking[lang] + '"' + EXT + '>' + t("bookLook") + '</a></div></div></article>';
+        '<span class="look__tag">' + esc(catName(l.cat)) + '</span>' +
+        (l.best ? '<span class="look__best">Bestseller</span>' : l.client ? '<span class="look__client">' + t("byClient") + '</span>' : '') + '</button>' +
+        '<div class="look__body"><p class="look__svc">' + esc(l["svc_" + lang]) + '</p><h3>' + esc(name) + '</h3>' +
+        '<div class="look__row"><span class="look__price"><small>' + t("from") + '</small> ' + chf(l.from) + '</span><a class="look__btn" href="' + D.booking[lang] + '"' + EXT + '>' + t("bookLook") + '</a></div></div></article>';
     }).join("") || '<p class="looks__empty">–</p>';
+    var more = $("#looksMore"); more.hidden = !cut && !(allOpen && list.length > LIMIT && !isPhone());
+    more.textContent = cut ? t("showAll").replace("{n}", list.length) : t("showLess");
     if (window.__dLooks) window.__dLooks();
   }
   $("#swatches").addEventListener("click", function (e) {
     var b = e.target.closest(".swatch"); if (!b) return;
-    col = b.getAttribute("data-col"); renderLooks();
+    col = b.getAttribute("data-col"); allOpen = false; renderLooks();
     $("#looksGrid").scrollTo({ left: 0 });
+  });
+  $("#looksMore").addEventListener("click", function () {
+    allOpen = !allOpen; renderLooks();
+    if (!allOpen) $("#lookbook").scrollIntoView({ behavior: "smooth" });
   });
   $("#looksGrid").addEventListener("click", function (e) {
     var b = e.target.closest(".look__img"); if (!b) return;
@@ -199,7 +209,7 @@
     var out = [], photos = D.lovePhotos;
     D.reviews.forEach(function (r, i) {
       out.push('<figure class="lcard"><div class="lcard__q"><span class="mark" aria-hidden="true">“</span><blockquote>' + esc(r.text) + '</blockquote>' +
-        '<figcaption><span><b>' + esc(r.who) + '</b> · ' + esc(r.src) + '</span><span class="stars" aria-hidden="true">★★★★★</span></figcaption></div></figure>');
+        '<figcaption><span><b>' + esc(r.who) + '</b> · ' + esc(r.src) + (r.svc || r.by ? '<small>' + esc([r.svc, r.by ? t("revBy") + " " + r.by : ""].filter(Boolean).join(" · ")) + '</small>' : '') + '</span><span class="stars" aria-hidden="true">★★★★★</span></figcaption></div></figure>');
       if (photos[i]) out.push('<figure class="lcard lcard--photo"><img src="img/' + photos[i][0] + '.webp" alt="' + esc(lang === "de" ? photos[i][1] : (lang === "es" && photos[i][3]) || photos[i][2]) + '" loading="lazy" width="600" height="800" draggable="false"></figure>');
     });
     $("#loveWall").innerHTML = out.join("");
@@ -208,11 +218,31 @@
   /* ---------- Abos ---------- */
   function renderAbos() {
     $("#abos").innerHTML = D.abos.map(function (a) {
-      return '<article class="abo"><h3>' + esc(a[lang]) + '</h3><div class="price"><b>' + chf(a.chf) + '</b><s>' + t("instead") + ' ' + chf(a.was) + '</s></div>' +
-        '<p>' + esc(a["d_" + lang]) + '</p><span class="save">' + t("save") + ' ' + chf(a.was - a.chf) + '</span>' +
-        '<a href="' + D.booking[lang] + '"' + EXT + '>' + t("aboBtn") + '</a></article>';
+      var pct = Math.round((1 - a.chf / a.was) * 100);
+      return '<article class="abo"><span class="abo__pct">−' + pct + '%</span><h3>' + esc(a[lang]) + '</h3><p>' + esc(a["d_" + lang]) + '</p>' +
+        '<div class="abo__row"><div class="price"><b>' + chf(a.chf) + '</b><s>' + chf(a.was) + '</s></div>' +
+        '<a class="btn btn--ink btn--sm" href="' + D.subscriptions + '"' + EXT + '>' + t("aboBtn") + '</a></div>' +
+        '<span class="save">' + t("save") + ' ' + chf(a.was - a.chf) + '</span></article>';
     }).join("");
+    var amt = $("#gcAmt").getAttribute("data-v") || "100";
+    $("#gcAmounts").innerHTML = D.giftAmounts.map(function (v) {
+      return '<button type="button" class="gc__chip" data-v="' + v + '" aria-pressed="' + (String(v) === amt) + '">CHF ' + v + '</button>';
+    }).join("") + '<button type="button" class="gc__chip" data-v="custom" aria-pressed="' + (amt === "custom") + '">' + t("gcCustom") + '</button>';
+    $("#gcAmt").textContent = amt === "custom" ? t("gcCustom") : "CHF " + amt;
   }
+  $("#gcAmounts").addEventListener("click", function (e) {
+    var b = e.target.closest(".gc__chip"); if (!b) return;
+    $("#gcAmt").setAttribute("data-v", b.getAttribute("data-v")); renderAbos();
+  });
+
+  /* ---------- App: listón y enlaces según el teléfono ---------- */
+  (function () {
+    var ua = navigator.userAgent || "", android = /Android/i.test(ua);
+    if (android) $$(".js-applink").forEach(function (a) { a.href = D.appAndroid; });
+    var bar = $("#appbar"), KEY = "lb-appbar";
+    try { if (localStorage.getItem(KEY) !== "x") bar.hidden = false; } catch (e) { bar.hidden = false; }
+    $("#appbarX").addEventListener("click", function () { bar.hidden = true; try { localStorage.setItem(KEY, "x"); } catch (e) {} });
+  })();
 
   /* ---------- Horario y "abierto ahora" (hora de Zúrich) ---------- */
   function zurichNow() {
