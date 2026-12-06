@@ -47,7 +47,7 @@
     sigEyebrow: "Signature", sigTitle: "Los favoritos de nuestras clientas",
     svcEyebrow: "Tratamientos y precios", svcTitle: "Precios y tratamientos",
     svcNote: "Precios en CHF, con duración. Reserva directamente en nuestro calendario online.",
-    manifesto: "«La belleza está en todo lo que te rodea.»", manifestoCite: "Nuestro manifiesto",
+    manifesto: "La belleza está<br>en todo lo que te rodea", manifestoCite: "Nuestro manifiesto",
     studioEyebrow: "El estudio", studioTitle: "Un palacio de belleza en el Distrito 1.",
     studioNote: "En Rennweg 22 desde mayo de 2022: luminoso, tranquilo y decorado con amor por el detalle.",
     swipe: "Desliza o arrastra",
