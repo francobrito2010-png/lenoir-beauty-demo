@@ -164,13 +164,36 @@ window.LB = {
      cat = id de services · from = precio "ab" en Salonkee del servicio indicado · alt = qué se ve de verdad. */
   lookCats: ["nails", "makeup", "brows", "face", "pedi", "body"],
   looks: [
+    { img: "ig-pearl-chrome", cat: "nails", de: "Pearl Chrome", en: "Pearl Chrome", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Pearl Chrome Nägel", alt_en: "Pearl Chrome nails" },
+    { img: "ig-milky-almond", cat: "nails", de: "Milky Almond", en: "Milky Almond", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Milky Almond Nägel", alt_en: "Milky Almond nails" },
+    { img: "ig-butter-yellow", cat: "nails", de: "Butter Yellow", en: "Butter Yellow", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Butter Yellow Nägel", alt_en: "Butter Yellow nails" },
+    { img: "ig-pink-crystals", cat: "nails", de: "Pink Crystals", en: "Pink Crystals", svc_de: "Nail Art Manicure", svc_en: "Nail art manicure", from: 134, alt_de: "Pink Crystals Nägel", alt_en: "Pink Crystals nails" },
+    { img: "ig-chocolate", cat: "nails", de: "Chocolate", en: "Chocolate", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Von einer Kundin geteilt: Chocolate Nägel", alt_en: "Shared by a client: Chocolate nails", client: true },
+    { img: "ig-mocha-glaze", cat: "nails", de: "Mocha Glaze", en: "Mocha Glaze", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Mocha Glaze Nägel", alt_en: "Mocha Glaze nails" },
+    { img: "ig-jewel-art", cat: "nails", de: "Jewel Art", en: "Jewel Art", svc_de: "Nail Art Manicure", svc_en: "Nail art manicure", from: 134, alt_de: "Jewel Art Nägel", alt_en: "Jewel Art nails" },
+    { img: "ig-cherry-red", cat: "nails", de: "Cherry Red", en: "Cherry Red", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Cherry Red Nägel", alt_en: "Cherry Red nails" },
+    { img: "ig-pastel-french", cat: "nails", de: "Pastel French", en: "Pastel French", svc_de: "Nail Art Manicure", svc_en: "Nail art manicure", from: 134, alt_de: "Von einer Kundin geteilt: Pastel French Nägel", alt_en: "Shared by a client: Pastel French nails", client: true },
+    { img: "ig-pink-ombre", cat: "nails", de: "Pink Ombré", en: "Pink Ombré", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Pink Ombré Nägel", alt_en: "Pink Ombré nails" },
+    { img: "ig-mocha-duo", cat: "nails", de: "Mocha Duo", en: "Mocha Duo", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Mocha Duo Nägel", alt_en: "Mocha Duo nails" },
+    { img: "ig-nude-glaze", cat: "nails", de: "Nude Glaze", en: "Nude Glaze", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Nude Glaze Nägel", alt_en: "Nude Glaze nails" },
+    { img: "ig-milky-pink", cat: "nails", de: "Milky Pink", en: "Milky Pink", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Milky Pink Nägel", alt_en: "Milky Pink nails" },
+    { img: "ig-burgundy", cat: "nails", de: "Burgundy", en: "Burgundy", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Von einer Kundin geteilt: Burgundy Nägel", alt_en: "Shared by a client: Burgundy nails", client: true },
+    { img: "ig-evil-eye", cat: "nails", de: "Evil Eye Art", en: "Evil Eye Art", svc_de: "Nail Art Manicure", svc_en: "Nail art manicure", from: 134, alt_de: "Von einer Kundin geteilt: Evil Eye Art Nägel", alt_en: "Shared by a client: Evil Eye Art nails", client: true },
+    { img: "ig-red-almond", cat: "nails", de: "Red Almond", en: "Red Almond", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Von einer Kundin geteilt: Red Almond Nägel", alt_en: "Shared by a client: Red Almond nails", client: true },
+    { img: "ig-red-glam", cat: "nails", de: "Red Glam", en: "Red Glam", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Von einer Kundin geteilt: Red Glam Nägel", alt_en: "Shared by a client: Red Glam nails", client: true },
+    { img: "ig-soft-beige", cat: "nails", de: "Soft Beige", en: "Soft Beige", svc_de: "Maniküre", svc_en: "Manicure", from: 94, alt_de: "Soft Beige Nägel", alt_en: "Soft Beige nails" },
+    { img: "ig-bridal-nude", cat: "nails", de: "Bridal Nude", en: "Bridal Nude", svc_de: "Maniküre · Braut", svc_en: "Manicure · bridal", from: 94, alt_de: "Braut-Maniküre in Nude", alt_en: "Bridal manicure in nude" },
     { img: "nails-nude", cat: "nails", de: "Milky Nude", en: "Milky Nude", svc_de: "Manicure Classic", svc_en: "Manicure Classic", from: 94 },
     { img: "nails-french", cat: "nails", de: "Soft French", en: "Soft French", svc_de: "Manicure Classic", svc_en: "Manicure Classic", from: 94 },
     { img: "nails-dark-almond", cat: "nails", de: "Dark Gloss", en: "Dark Gloss", svc_de: "Manicure Classic", svc_en: "Manicure Classic", from: 94 },
+    { img: "ig-soft-glam", cat: "makeup", de: "Soft Glam", en: "Soft Glam", svc_de: "Make-up", svc_en: "Make-up", from: 100,
+      alt_de: "Soft-Glam Make-up mit Wimpern", alt_en: "Soft glam make-up with lashes" },
     { img: "makeup-blue-portrait", cat: "makeup", de: "Powder Blue", en: "Powder Blue", svc_de: "Make-up", svc_en: "Make-up", from: 100,
       alt_de: "Editorial Make-up in Pastellblau", alt_en: "Editorial make-up in powder blue" },
     { img: "makeup-eye", cat: "makeup", de: "Blue Wing", en: "Blue Wing", svc_de: "Special Make-up", svc_en: "Special make-up", from: 140,
       alt_de: "Augen-Make-up in Blau, Nahaufnahme", alt_en: "Blue eye make-up, close-up" },
+    { img: "ig-brow-lift", cat: "brows", de: "Brow Lifting", en: "Brow Lift", svc_de: "Brow Lifting", svc_en: "Brow lift", from: 90,
+      alt_de: "Brow Lifting Ergebnis", alt_en: "Brow lift result" },
     { img: "lash-lift", cat: "brows", de: "Korean Lash Lift", en: "Korean Lash Lift", svc_de: "Wimpernlifting", svc_en: "Lash lift", from: 200,
       alt_de: "Wimpernlifting Nahaufnahme", alt_en: "Lash lift close-up" },
     { img: "lashes-natural", cat: "brows", de: "Natural Lashes", en: "Natural Lashes", svc_de: "Brauen & Wimpern", svc_en: "Brows & lashes", from: 25,
@@ -187,11 +210,11 @@ window.LB = {
       alt_de: "Behandlungsliege im Studio", alt_en: "Treatment bed in the studio" }
   ],
 
-  /* Fotos del estudio que acompañan las opiniones (no son de las clientas citadas) */
+  /* Fotos que publicaron clientas en Instagram etiquetando al salón (no son de las autoras de las reseñas citadas) */
   lovePhotos: [
-    ["nails-nude", "Nude-Maniküre bei Lenoir Beauty", "Nude manicure at Lenoir Beauty"],
-    ["studio-reception", "Empfang im Studio", "Studio reception"],
-    ["pedicure-bowl", "Pediküre-Lounge", "Pedicure lounge"],
-    ["studio-sofa", "Lounge im Studio", "Studio lounge"]
+    ["ig-chocolate", "Von einer Kundin auf Instagram geteilt", "Shared by a client on Instagram"],
+    ["ig-evil-eye", "Von einer Kundin auf Instagram geteilt", "Shared by a client on Instagram"],
+    ["ig-red-glam", "Von einer Kundin auf Instagram geteilt", "Shared by a client on Instagram"],
+    ["ig-burgundy", "Von einer Kundin auf Instagram geteilt", "Shared by a client on Instagram"]
   ]
 };

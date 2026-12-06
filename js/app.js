@@ -153,7 +153,12 @@
   /* ---------- Lookbook: catálogo por servicio (ref. Chillhouse) ---------- */
   var col = "all";
   var catName = function (id) { var s = D.services.filter(function (x) { return x.id === id; })[0]; return s ? s[lang] : ""; };
-  var shownLooks = function () { return D.looks.filter(function (l) { return col === "all" || l.cat === col; }); };
+  var shownLooks = function () {
+    if (col !== "all") return D.looks.filter(function (l) { return l.cat === col; });
+    var groups = D.lookCats.map(function (c) { return D.looks.filter(function (l) { return l.cat === c; }); }), out = [];
+    for (var i = 0; groups.some(function (g) { return g[i]; }); i++) groups.forEach(function (g) { if (g[i]) out.push(g[i]); });
+    return out;
+  };
   var altOf = function (l) { return l["alt_" + lang] || l[lang]; };
   var chip = function (id, label, img, n) {
     return '<button type="button" class="swatch" data-col="' + id + '" aria-pressed="' + (col === id) + '"><img src="img/' + img + '.webp" alt="" width="30" height="30" loading="lazy" draggable="false">' + esc(label) + ' <small>' + n + '</small></button>';
@@ -168,7 +173,7 @@
       var name = l[lang];
       return '<article class="look"><button type="button" class="look__img" data-i="' + i + '" aria-label="' + esc(name) + '">' +
         '<img src="img/' + l.img + '.webp" alt="' + esc(altOf(l)) + '" loading="lazy" width="600" height="750" draggable="false">' +
-        '<span class="look__tag">' + esc(catName(l.cat)) + '</span></button>' +
+        '<span class="look__tag">' + esc(catName(l.cat)) + '</span>' + (l.client ? '<span class="look__client">' + t("byClient") + '</span>' : '') + '</button>' +
         '<div class="look__body"><h3>' + esc(name) + '</h3><p>' + esc(l["svc_" + lang]) + '</p>' +
         '<div class="look__row"><b>' + t("from") + ' ' + chf(l.from) + '</b><a href="' + D.booking[lang] + '"' + EXT + '>' + t("bookLook") + '</a></div></div></article>';
     }).join("") || '<p class="looks__empty">–</p>';
