@@ -1,0 +1,310 @@
+/* =====================================================================
+   LENOIR BEAUTY — lógica de la web (vanilla, sin dependencias)
+   Diseño y desarrollo: Franco Brito (demo)
+   ===================================================================== */
+(function () {
+  "use strict";
+  var D = window.LB, T = window.I18N;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var EXT = ' target="_blank" rel="noopener"';
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Idioma ---------- */
+  var lang = (function () {
+    try { var s = localStorage.getItem("lb-lang"); if (s === "de" || s === "en") return s; } catch (e) {}
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || "de";
+    return /^de/i.test(n) ? "de" : (/^en/i.test(n) ? "en" : "de");
+  })();
+  var t = function (k) { return (T[lang] && T[lang][k] != null) ? T[lang][k] : (T.de[k] || ""); };
+  var chf = function (n) { return "CHF " + n; };
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-alt]").forEach(function (el) { el.alt = t(el.getAttribute("data-i18n-alt")); });
+    $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+    $$(".js-book").forEach(function (a) { a.href = D.booking[lang]; });
+    $("#revPrev").setAttribute("aria-label", t("prev"));
+    $("#revNext").setAttribute("aria-label", t("next"));
+    $("#burger").setAttribute("aria-label", $("#drawer").hidden ? t("menuOpen") : t("menuClose"));
+    renderRatings(); renderSignature(); renderTabs(); renderPanel(); renderGallery(); renderReview(); renderAbos(); renderHours();
+  }
+  $$(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang");
+      try { localStorage.setItem("lb-lang", lang); } catch (e) {}
+      applyLang();
+    });
+  });
+
+  /* ---------- Valoraciones ---------- */
+  function renderRatings() {
+    $("#ratings").innerHTML = D.ratings.map(function (r) {
+      var score = lang === "en" ? r.score.replace(",", ".") : r.score;
+      var count = lang === "en" ? r.count.replace("’", ",") : r.count;
+      return '<li><a href="' + esc(r.url) + '"' + EXT + '><strong>' + score + '<small>★</small></strong><span>' + esc(r.src) + ' · ' + count + ' ' + t("reviews") + '</span></a></li>';
+    }).join("");
+  }
+
+  /* ---------- Signature ---------- */
+  function renderSignature() {
+    $("#sigGrid").innerHTML = D.signature.map(function (s, i) {
+      return '<article class="scard">' +
+        '<div class="scard__img"><img src="img/' + s.img + '.webp" alt="' + esc(s[lang]) + '" loading="lazy" width="600" height="800"><span class="scard__num">0' + (i + 1) + '</span></div>' +
+        '<h3>' + esc(s[lang]) + '</h3><p>' + esc(s["t_" + lang]) + '</p>' +
+        '<div class="scard__meta"><span>' + s.min + ' ' + t("min") + ' · <b>' + chf(s.chf) + '</b></span><a href="' + D.booking[lang] + '"' + EXT + '>' + t("bookThis") + '</a></div>' +
+        '</article>';
+    }).join("");
+  }
+
+  /* ---------- Servicios (pestañas) ---------- */
+  var cat = 0;
+  function renderTabs() {
+    $("#svcTabs").innerHTML = D.services.map(function (s, i) {
+      return '<button type="button" class="svc__tab" role="tab" id="tab-' + s.id + '" aria-controls="svcPanel" aria-selected="' + (i === cat) + '" tabindex="' + (i === cat ? 0 : -1) + '" data-i="' + i + '">' + esc(s[lang]) + '</button>';
+    }).join("");
+  }
+  function renderPanel() {
+    var s = D.services[cat];
+    $("#svcPanel").setAttribute("aria-labelledby", "tab-" + s.id);
+    $("#svcPanel").innerHTML =
+      '<div class="svc__visual"><figure><img src="img/' + s.img + '.webp" alt="' + esc(s["alt_" + lang]) + '" loading="lazy" width="600" height="750"></figure><p>' + esc(s["lead_" + lang]) + '</p></div>' +
+      '<ul class="svc__list">' + s.items.map(function (it) {
+        return '<li class="svc__item"><h3>' + esc(it[lang]) + '</h3>' + it.v.map(function (v) {
+          var name = lang === "de" ? v[2] : v[3];
+          return '<div class="svc__var"><span class="vname">' + esc(name) + '</span><span class="vdur">' + v[0] + ' ' + t("min") + '</span>' +
+            '<span class="vprice">' + (it.from ? t("from") + ' ' : '') + chf(v[1]) + '</span>' +
+            '<a class="vbook" href="' + D.booking[lang] + '"' + EXT + ' aria-label="' + esc(t("bookThis") + ': ' + it[lang] + (name ? ' – ' + name : '')) + '">' + t("bookThis") + '</a></div>';
+        }).join("") + '</li>';
+      }).join("") + '</ul>';
+  }
+  function selectCat(i, focus) {
+    cat = (i + D.services.length) % D.services.length;
+    renderTabs(); renderPanel();
+    var tab = $('#svcTabs [data-i="' + cat + '"]');
+    if (focus) tab.focus();
+    var bar = $("#svcTabs");
+    bar.scrollTo({ left: tab.offsetLeft - bar.clientWidth / 2 + tab.clientWidth / 2, behavior: reduced ? "auto" : "smooth" });
+  }
+  $("#svcTabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".svc__tab"); if (b) selectCat(+b.getAttribute("data-i"), false);
+  });
+  $("#svcTabs").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); selectCat(cat + 1, true); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); selectCat(cat - 1, true); }
+  });
+
+  /* ---------- Galería + lightbox ---------- */
+  var gi = 0, lastFocus = null, dragMoved = false;
+  function renderGallery() {
+    $("#gallery").innerHTML = D.gallery.map(function (g, i) {
+      var cap = lang === "de" ? g[1] : g[2];
+      return '<figure><button type="button" data-i="' + i + '"><img src="img/' + g[0] + '.webp" alt="' + esc(cap) + '" loading="lazy" width="700" height="933" draggable="false"></button><figcaption>' + esc(cap) + '</figcaption></figure>';
+    }).join("");
+  }
+  function showLb(i) {
+    gi = (i + D.gallery.length) % D.gallery.length;
+    var g = D.gallery[gi], cap = lang === "de" ? g[1] : g[2];
+    $("#lbImg").src = "img/" + g[0] + ".webp"; $("#lbImg").alt = cap; $("#lbCap").textContent = cap;
+  }
+  function openLb(i) { lastFocus = document.activeElement; showLb(i); $("#lb").hidden = false; document.body.classList.add("no-scroll"); $("#lbClose").focus(); }
+  function closeLb() { $("#lb").hidden = true; document.body.classList.remove("no-scroll"); if (lastFocus) lastFocus.focus(); }
+  $("#gallery").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]"); if (!b || dragMoved) return;
+    openLb(+b.getAttribute("data-i"));
+  });
+  $("#lbClose").addEventListener("click", closeLb);
+  $("#lbPrev").addEventListener("click", function () { showLb(gi - 1); });
+  $("#lbNext").addEventListener("click", function () { showLb(gi + 1); });
+  $("#lb").addEventListener("click", function (e) { if (e.target === e.currentTarget) closeLb(); });
+  var tx = null;
+  $("#lb").addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  $("#lb").addEventListener("touchend", function (e) {
+    if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) showLb(gi + (dx < 0 ? 1 : -1));
+  });
+  (function () { // arrastrar la galería con el ratón
+    var rail = $("#gallery"), down = false, sx = 0, sl = 0;
+    rail.addEventListener("mousedown", function (e) { down = true; dragMoved = false; sx = e.pageX; sl = rail.scrollLeft; });
+    window.addEventListener("mouseup", function () { if (down) { down = false; rail.classList.remove("is-drag"); setTimeout(function () { dragMoved = false; }, 0); } });
+    rail.addEventListener("mousemove", function (e) {
+      if (!down) return; var dx = e.pageX - sx;
+      if (Math.abs(dx) > 5) { dragMoved = true; rail.classList.add("is-drag"); }
+      rail.scrollLeft = sl - dx;
+    });
+    rail.addEventListener("keydown", function (e) {
+      if (e.target !== rail) return;
+      if (e.key === "ArrowRight") rail.scrollBy({ left: 320, behavior: "smooth" });
+      if (e.key === "ArrowLeft") rail.scrollBy({ left: -320, behavior: "smooth" });
+    });
+  })();
+
+  /* ---------- Opiniones ---------- */
+  var ri = 0, rTimer = null;
+  function renderReview() {
+    var r = D.reviews[ri], q = $("#revQuote");
+    q.innerHTML = '<blockquote>' + (lang === "de" ? "«" : "“") + esc(r.text) + (lang === "de" ? "»" : "”") + '</blockquote>' +
+      '<figcaption><span class="stars" aria-hidden="true">★★★★★</span> <b>' + esc(r.who) + '</b> · ' + esc(r.src) + '</figcaption>';
+    q.classList.remove("rev__quote"); void q.offsetWidth; q.classList.add("rev__quote");
+    $("#revDots").innerHTML = D.reviews.map(function (x, i) {
+      return '<button type="button" data-i="' + i + '" aria-label="' + esc(x.who + ' · ' + x.src) + '"' + (i === ri ? ' aria-current="true"' : '') + '></button>';
+    }).join("");
+  }
+  function restartRev() {
+    clearInterval(rTimer);
+    if (reduced) return;
+    rTimer = setInterval(function () { ri = (ri + 1) % D.reviews.length; renderReview(); }, 7000);
+  }
+  function goRev(i) { ri = (i + D.reviews.length) % D.reviews.length; renderReview(); restartRev(); }
+  $("#revPrev").addEventListener("click", function () { goRev(ri - 1); });
+  $("#revNext").addEventListener("click", function () { goRev(ri + 1); });
+  $("#revDots").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) goRev(+b.getAttribute("data-i")); });
+  (function () {
+    var st = $(".rev__stage"), x0 = null;
+    st.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    st.addEventListener("touchend", function (e) {
+      if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) goRev(ri + (dx < 0 ? 1 : -1));
+    });
+    st.addEventListener("mouseenter", function () { clearInterval(rTimer); });
+    st.addEventListener("mouseleave", restartRev);
+  })();
+
+  /* ---------- Abos ---------- */
+  function renderAbos() {
+    $("#abos").innerHTML = D.abos.map(function (a) {
+      return '<article class="abo"><h3>' + esc(a[lang]) + '</h3><div class="price"><b>' + chf(a.chf) + '</b><s>' + t("instead") + ' ' + chf(a.was) + '</s></div>' +
+        '<p>' + esc(a["d_" + lang]) + '</p><span class="save">' + t("save") + ' ' + chf(a.was - a.chf) + '</span>' +
+        '<a href="' + D.booking[lang] + '"' + EXT + '>' + t("aboBtn") + '</a></article>';
+    }).join("");
+  }
+
+  /* ---------- Horario y "abierto ahora" (hora de Zúrich) ---------- */
+  function zurichNow() {
+    try {
+      var p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Zurich", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+      var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+      return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), min: (+o.hour % 24) * 60 + (+o.minute) };
+    } catch (e) { var d = new Date(); return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes() }; }
+  }
+  var toMin = function (s) { var a = s.split(":"); return +a[0] * 60 + +a[1]; };
+  var dayH = function (d) { return D.hours.filter(function (x) { return x[0] === d; })[0]; };
+  function renderHours() {
+    var now = zurichNow(), days = t("days");
+    $("#hours").innerHTML = '<tbody>' + D.hours.map(function (h) {
+      var today = h[0] === now.day;
+      return '<tr' + (today ? ' class="is-today"' : '') + '><td>' + days[h[0]] + (today ? ' · ' + t("today") : '') + '</td><td>' + (h[1] ? h[1] + ' – ' + h[2] : t("closed")) + '</td></tr>';
+    }).join("") + '</tbody>';
+    var st = $("#openStatus"), th = dayH(now.day);
+    if (th && th[1] && now.min >= toMin(th[1]) && now.min < toMin(th[2])) {
+      st.className = "visit__status is-open"; st.textContent = t("openNow") + " " + th[2];
+      return;
+    }
+    var next = null;
+    for (var k = 0; k < 8 && !next; k++) {
+      var d = (now.day + k) % 7, h = dayH(d);
+      if (h && h[1] && (k > 0 || now.min < toMin(h[1]))) next = { k: k, d: d, h: h[1] };
+    }
+    st.className = "visit__status";
+    st.textContent = t("closedNow") + (next ? " · " + t("opensAt") + " " + (next.k === 0 ? t("today") : days[next.d]) + " " + next.h : "");
+  }
+  setInterval(renderHours, 60000);
+
+  /* ---------- Mapa con consentimiento ---------- */
+  var MAPKEY = "lb-maps-ok";
+  function loadMap() {
+    if ($("#map iframe")) return;
+    var f = document.createElement("iframe");
+    f.src = D.mapsEmbed; f.title = "Google Maps – Lenoir Beauty, Rennweg 22"; f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    $("#map").appendChild(f);
+    $(".visit__consent").hidden = true;
+  }
+  $("#loadMap").addEventListener("click", function () { try { localStorage.setItem(MAPKEY, "1"); } catch (e) {} loadMap(); });
+  $("#cookieSettings").addEventListener("click", function () {
+    try { localStorage.removeItem(MAPKEY); } catch (e) {}
+    var f = $("#map iframe"); if (f) f.parentNode.removeChild(f);
+    $(".visit__consent").hidden = false;
+    $("#kontakt").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  });
+  try { if (localStorage.getItem(MAPKEY) === "1") loadMap(); } catch (e) {}
+
+  /* ---------- Menú móvil ---------- */
+  var burger = $("#burger"), drawer = $("#drawer");
+  function setDrawer(open) {
+    if (open) drawer.style.top = Math.max(0, $("#hdr").getBoundingClientRect().bottom) + "px";
+    drawer.hidden = !open; burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? t("menuClose") : t("menuOpen"));
+    document.body.classList.toggle("no-scroll", open);
+  }
+  burger.addEventListener("click", function () { setDrawer(drawer.hidden); });
+  drawer.addEventListener("click", function (e) { if (e.target.closest("a")) setDrawer(false); });
+  document.addEventListener("keydown", function (e) {
+    if (!$("#lb").hidden) {
+      if (e.key === "Escape") closeLb();
+      if (e.key === "ArrowLeft") showLb(gi - 1);
+      if (e.key === "ArrowRight") showLb(gi + 1);
+      if (e.key === "Tab") { // foco atrapado dentro del lightbox
+        var f = [$("#lbClose"), $("#lbPrev"), $("#lbNext")], i = f.indexOf(document.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+      return;
+    }
+    if (e.key === "Escape" && !drawer.hidden) { setDrawer(false); burger.focus(); }
+  });
+  var mq = window.matchMedia("(min-width: 1081px)");
+  var onMq = function () { if (mq.matches && !drawer.hidden) setDrawer(false); };
+  if (mq.addEventListener) mq.addEventListener("change", onMq); else mq.addListener(onMq);
+
+  /* ---------- Cabecera, sección activa, aparición y parallax ---------- */
+  var hdr = $("#hdr");
+  var onScroll = function () { hdr.classList.toggle("is-scrolled", window.scrollY > 10); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  if ("IntersectionObserver" in window && !reduced) {
+    $$(".sec-head, .sig__grid, .svc__panel, .founder__img, .founder__text, .care__imgs, .care__text, .gift__grid, .visit__info, .rev__stage").forEach(function (el) { el.classList.add("reveal"); });
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    $$(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    $$(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+  }
+  if ("IntersectionObserver" in window) {
+    var navLinks = $$(".hdr__nav a");
+    var spy = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        if (x.isIntersecting) navLinks.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + x.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["top", "behandlungen", "studio", "eleonora", "bewertungen", "kontakt"].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+  }
+
+  var bg = $(".manifesto__bg"), man = $(".manifesto");
+  if (bg && !reduced) {
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        var r = man.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom > 0 && r.top < vh) bg.style.transform = "translate3d(0," + ((r.top + r.height / 2 - vh / 2) * -0.12).toFixed(1) + "px,0)";
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- Anticopia ligera (muestra) ---------- */
+  document.addEventListener("contextmenu", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
+  document.addEventListener("dragstart", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
+  document.addEventListener("copy", function (e) {
+    var sel = String(window.getSelection() || "");
+    if (sel.length > 200 && e.clipboardData) { e.preventDefault(); e.clipboardData.setData("text/plain", t("copyMsg")); }
+  });
+
+  /* ---------- Arranque ---------- */
+  $("#year").textContent = new Date().getFullYear();
+  applyLang();
+  restartRev();
+})();
